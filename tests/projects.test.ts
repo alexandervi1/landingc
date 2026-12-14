@@ -14,7 +14,7 @@ const complete = {
 };
 
 const build = (overrides: Partial<Project> = {}, contentOverrides: Partial<typeof complete> = {}): Project => ({
-  id: 'parking',
+  id: 'yuyay',
   year: '2025',
   stack: ['TypeScript'],
   links: {},
@@ -78,9 +78,9 @@ describe('isVisibleOnHome', () => {
 });
 
 describe('estado actual de los datos', () => {
-  it('ningún caso se publica ni se muestra todavía', () => {
-    expect(publishedProjects()).toEqual([]);
-    expect(visibleProjects()).toEqual([]);
+  it('publica y muestra Yuyay, y mantiene fuera los placeholders', () => {
+    expect(publishedProjects().map((project) => project.id)).toEqual(['yuyay']);
+    expect(visibleProjects().map((project) => project.id)).toEqual(['yuyay']);
   });
 });
 

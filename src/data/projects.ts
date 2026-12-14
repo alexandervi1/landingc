@@ -38,64 +38,58 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'parking',
-    year: '2025',
-    stack: ['PHP', 'Laravel', 'MongoDB'],
-    links: {},
-    placeholder: true,
+    id: 'yuyay',
+    year: '2026',
+    stack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'MediaPipe Tasks Vision',
+      'Dexie / IndexedDB',
+      'vite-plugin-pwa',
+      'Workbox',
+    ],
+    links: { demo: 'https://yuyay.dev/app/' },
+    placeholder: false,
     image: {
       es: {
-        src: '[REEMPLAZAR: ruta de la imagen del proyecto 1]',
-        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 1]',
+        src: '/projects/yuyay.png',
+        alt: 'Ilustración conceptual de Yuyay: un teléfono mostrando la actividad Pinza, con el lema "El movimiento, hecho visible."',
       },
       en: {
-        src: '[REPLACE: path to project 1 image]',
-        alt: '[REPLACE: description of project 1 image]',
+        src: '/projects/yuyay.png',
+        alt: 'Conceptual illustration of Yuyay: a phone showing the Pinch activity, with the tagline "Movement, made visible."',
       },
     },
-    published: false,
+    published: true,
     visibleOnHome: true,
-    preview: {
-      es: {
-        title: '[REEMPLAZAR: nombre del proyecto 1]',
-        problem: '[REEMPLAZAR: frase del problema que resuelve]',
-        stack: '[REEMPLAZAR: stack tecnológico]',
-        demo: '[REEMPLAZAR: enlace a la demo]',
-        repo: '[REEMPLAZAR: enlace al repositorio]',
-      },
-      en: {
-        title: '[REPLACE: project 1 name]',
-        problem: '[REPLACE: one sentence describing the problem]',
-        stack: '[REPLACE: technology stack]',
-        demo: '[REPLACE: demo link]',
-        repo: '[REPLACE: repository link]',
-      },
-    },
     content: {
       es: {
-        title: 'Módulo de cobro y reporte para servicio de parking',
+        title: 'Yuyay',
         summary:
-          'Módulo dentro de la app de una empresa para digitalizar el cobro y el reporte de su servicio de parking.',
+          'Prototipo de investigación experimental con cinco actividades guiadas (Pinza, Bandeja, Sonrisa, Cóndor y Semáforo). Cada resultado muestra sus unidades y la calidad de la captura; lo que no se pudo medir bien aparece como "No evaluable" en vez de un número inventado. No es una prueba clínica ni una herramienta de diagnóstico.',
         context:
-          'El cobro y el reporte se hacían en papel: cada cobrador debía trasladarse a la empresa para entregar el reporte del día.',
-        role: 'Backend, frontend y base de datos. Vistas responsivas para cobrar y reportar desde el móvil, con acceso separado para administradores y trabajadores sobre el login existente.',
-        decision: PENDING,
+          'Dar a adultos una forma sencilla de registrar desde el móvil su motricidad fina, estabilidad, expresión y atención, con mediciones claras y sin enviar datos a ningún servidor.',
+        role: 'Líder del equipo y frontend: flujo, Cóndor y Semáforo.',
+        decision:
+          'Todo se procesa en el dispositivo y se guarda en el navegador (IndexedDB): no hay cuenta ni se suben audio o video.',
         result:
-          'El reporte dejó de exigir el desplazamiento a la empresa; la administración consulta la operación del día desde la app.',
-        precision: PENDING,
-        note: 'Trabajo para cliente. Nombre, métricas y detalles internos omitidos por confidencialidad.',
+          'Primer lugar en el PIC 2026 (PoliByte Innovation Challenge), categoría Neurociencias, equipo Los JackersMainsters, ESPOCH.',
+        precision: 'Prototipo experimental, no clínico.',
       },
       en: {
-        title: 'Billing and reporting module for a parking service',
-        summary: 'Module inside a company app that digitised billing and reporting for its parking service.',
+        title: 'Yuyay',
+        summary:
+          'An experimental research prototype with five guided activities (Pinch, Tray, Smile, Condor and Traffic light). Each result shows its units and capture quality; anything that could not be measured well is marked "Not evaluable" instead of a made-up number. It is not a clinical test or a diagnostic tool.',
         context:
-          'Billing and reporting were done on paper: every collector had to travel to the company to hand in the day’s report.',
-        role: 'Backend, frontend and database. Responsive views to bill and report from mobile, with separate access for administrators and workers on top of the existing login.',
-        decision: PENDING,
+          'Give adults a simple way to record their fine motor control, stability, expression and attention from their phone, with clear measurements and no data leaving the device.',
+        role: 'Team lead and frontend developer: flow, Condor and Traffic Light.',
+        decision:
+          'All processing happens on the device, with storage in the browser (IndexedDB): no account, and no audio or video is uploaded.',
         result:
-          'Reporting no longer requires travelling to the company; management checks the day’s operation from the app.',
-        precision: PENDING,
-        note: 'Client work. Name, metrics and internal details omitted for confidentiality.',
+          'First place at PIC 2026 (PoliByte Innovation Challenge), Neurosciences category, with the Los JackersMainsters team at ESPOCH.',
+        precision: 'Experimental, non-clinical prototype.',
       },
     },
   },

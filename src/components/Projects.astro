@@ -20,7 +20,7 @@ const visible = visibleProjects(import.meta.env.DEV);
     <h2 class="display section-title">{dict.projects.heading}</h2>
     <p class="section-intro">{dict.projects.intro}</p>
 
-    <div class="grid">
+    <div class:list={['grid', { 'grid-single': visible.length === 1 }]}>
       {
         visible.map((project, index) => (
           <ProjectCard
@@ -68,5 +68,15 @@ const visible = visibleProjects(import.meta.env.DEV);
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
+  }
+
+  .grid-single {
+    display: flex;
+    justify-content: center;
+  }
+
+  .grid-single :global(.card) {
+    width: 100%;
+    max-width: 760px;
   }
 </style>
