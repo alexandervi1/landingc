@@ -38,11 +38,12 @@ export function alternatePath(pathname: string, target: Locale): string {
 /** Numera las secciones según cuáles se rendericen. 0 significa que no se muestra. */
 export function sectionNumbers(hasProjects: boolean): {
   projects: number;
+  lab: number;
+  engineering: number;
   about: number;
-  method: number;
   contact: number;
 } {
   return hasProjects
-    ? { projects: 1, about: 2, method: 3, contact: 4 }
-    : { projects: 0, about: 1, method: 2, contact: 3 };
+    ? { projects: 1, lab: 2, engineering: 3, about: 4, contact: 5 }
+    : { projects: 0, lab: 1, engineering: 2, about: 3, contact: 4 };
 }

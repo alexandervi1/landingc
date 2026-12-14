@@ -12,21 +12,17 @@ export const en: Dict = {
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',
   },
-  nav: { projects: 'Projects', about: 'About', cta: "Let's talk" },
+  nav: { projects: 'Projects', about: 'About', lab: 'Lab', cta: "Let's talk" },
   hero: {
-    eyebrow: 'Software engineering',
+    role: 'Software engineering',
     title: ['Software', 'that holds up', 'in production.'],
     lead: 'I am Alexander Villalva. I build complete web applications: data model, API, interface and deployment.',
     ctaPrimary: 'See projects',
     ctaSecondary: 'Contact',
-    terminal: {
-      label: 'stack — zsh',
-      blocks: [
-        { cmd: 'whoami', out: 'alexander villalva — software engineer' },
-        { cmd: 'stack --core', out: 'full stack · javascript/typescript · node · sql' },
-        { cmd: 'status', out: 'freelance · remote — 2026' },
-      ],
-    },
+    artLabel: 'ASCII — 001',
+    artMeta: 'torus / 24 fps',
+    artAlt: 'ASCII animation of a rotating torus.',
+    scroll: 'Scroll',
   },
   projects: {
     label: 'Projects',
@@ -63,25 +59,64 @@ export const en: Dict = {
     stack: { daily: 'Daily use', known: 'Familiar with' },
     cta: { email: 'Email me', github: 'GitHub', linkedin: 'LinkedIn' },
   },
-  method: {
-    label: 'How I work',
-    heading: 'How I work',
-    steps: [
+  lab: {
+    label: 'Creative lab',
+    heading: 'Experiments',
+    intro:
+      'Small systems I build to understand the medium: geometry, characters and motion. Each piece has its own rules; none of it is decoration.',
+    experiments: {
+      ascii: {
+        number: 'EXP-001',
+        title: 'ASCII motion',
+        body: 'A 3D torus projected character by character. Change density and contrast to see how the form changes its reading.',
+        tags: ['ascii', '3d', 'canvas'],
+        density: 'Density',
+        contrast: 'Contrast',
+        alt: 'ASCII animation of a rotating torus.',
+      },
+      optical: {
+        number: 'EXP-002',
+        title: 'Optical field',
+        body: 'Rings deformed by time and the cursor. Optical geometry with no images or dependencies.',
+        tags: ['canvas 2d', 'op art', 'pointer'],
+        alt: 'Optical field of distorted concentric rings.',
+      },
+    },
+  },
+  engineering: {
+    label: 'Engineering',
+    heading: 'What I build',
+    intro: 'Specialties and the tools I use to carry them out, without a wall of logos.',
+    groups: [
       {
-        title: 'Define the scope',
-        body: "We agree on what gets built and what doesn't, and decisions are written down.",
+        title: 'Full-stack',
+        body: 'Complete applications: data model, API, interface and deployment. One person across the whole path.',
+        stack: 'TypeScript · Node · SQL · React · Astro',
       },
       {
-        title: 'Build the simple thing',
-        body: "I pick the simplest solution that solves the problem and holds up in production, with no abstractions that aren't needed yet.",
+        title: 'Frontend engineering',
+        body: 'Fast, accessible interfaces with consistent style systems and a focus on interaction detail.',
+        stack: 'Astro · React · Tailwind · HTML/CSS',
       },
       {
-        title: 'Deliver documented',
-        body: 'Every delivery includes setup, start-up and verification criteria so someone else can run it.',
+        title: 'APIs and data',
+        body: 'REST APIs with validation and explicit errors; SQL modelling and queries that hold up with real data.',
+        stack: 'Node · FastAPI · MySQL · SQLite',
       },
       {
-        title: 'Flag risks early',
-        body: 'I raise technical risks from the start, before they turn into debt.',
+        title: 'Infrastructure and delivery',
+        body: 'Containers, continuous integration and edge deployment. I automate what repeats.',
+        stack: 'Docker · CI/CD · Cloudflare Workers',
+      },
+      {
+        title: 'Applied AI',
+        body: 'Retrieval augmentation and local models for concrete tasks, without depending on a black box.',
+        stack: 'Python · RAG · local LLMs',
+      },
+      {
+        title: 'Creative coding',
+        body: 'Generative systems and procedural art I use to test interface ideas outside the template.',
+        stack: 'Canvas · ASCII',
       },
     ],
   },

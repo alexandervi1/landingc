@@ -12,21 +12,17 @@ export const es: Dict = {
     themeToLight: 'Activar modo claro',
     themeToDark: 'Activar modo oscuro',
   },
-  nav: { projects: 'Proyectos', about: 'Sobre mí', cta: 'Hablemos' },
+  nav: { projects: 'Proyectos', about: 'Sobre mí', lab: 'Laboratorio', cta: 'Hablemos' },
   hero: {
-    eyebrow: 'Ingeniería de software',
+    role: 'Ingeniería de software',
     title: ['Software', 'que aguanta', 'producción.'],
     lead: 'Soy Alexander Villalva. Desarrollo aplicaciones web completas: modelo de datos, API, interfaz y despliegue.',
     ctaPrimary: 'Ver proyectos',
     ctaSecondary: 'Contacto',
-    terminal: {
-      label: 'stack — zsh',
-      blocks: [
-        { cmd: 'whoami', out: 'alexander villalva — ing. de software' },
-        { cmd: 'stack --core', out: 'full stack · javascript/typescript · node · sql' },
-        { cmd: 'status', out: 'freelance · remoto — 2026' },
-      ],
-    },
+    artLabel: 'ASCII — 001',
+    artMeta: 'toro / 24 fps',
+    artAlt: 'Animación ASCII de un toroide giratorio.',
+    scroll: 'Desplázate',
   },
   projects: {
     label: 'Proyectos',
@@ -63,25 +59,65 @@ export const es: Dict = {
     stack: { daily: 'Uso a diario', known: 'Conozco' },
     cta: { email: 'Escríbeme', github: 'GitHub', linkedin: 'LinkedIn' },
   },
-  method: {
-    label: 'Cómo trabajo',
-    heading: 'Cómo trabajo',
-    steps: [
+  lab: {
+    label: 'Laboratorio',
+    heading: 'Experimentos',
+    intro:
+      'Sistemas pequeños que construyo para entender el medio: geometría, caracteres y movimiento. Cada pieza tiene reglas propias, no es decoración.',
+    experiments: {
+      ascii: {
+        number: 'EXP-001',
+        title: 'ASCII motion',
+        body: 'Un toroide 3D proyectado carácter a carácter. Cambia la densidad y el contraste para ver cómo la forma cambia de lectura.',
+        tags: ['ascii', '3d', 'canvas'],
+        density: 'Densidad',
+        contrast: 'Contraste',
+        alt: 'Animación ASCII de un toroide giratorio.',
+      },
+      optical: {
+        number: 'EXP-002',
+        title: 'Optical field',
+        body: 'Anillos deformados por el tiempo y el cursor. Geometría óptica sin imágenes ni dependencias.',
+        tags: ['canvas 2d', 'op art', 'pointer'],
+        alt: 'Campo óptico de anillos concéntricos deformados.',
+      },
+    },
+  },
+  engineering: {
+    label: 'Engineering',
+    heading: 'Qué construyo',
+    intro:
+      'Especialidades y las herramientas con las que las llevo a cabo, sin catálogos de logos.',
+    groups: [
       {
-        title: 'Defino el alcance',
-        body: 'Acordamos qué se construye y qué no, y las decisiones quedan por escrito.',
+        title: 'Full-stack',
+        body: 'Aplicaciones completas: modelo de datos, API, interfaz y despliegue. Una sola persona para todo el recorrido.',
+        stack: 'TypeScript · Node · SQL · React · Astro',
       },
       {
-        title: 'Construyo lo simple',
-        body: 'Elijo la solución más simple que resuelve el problema y resiste producción, sin abstracciones que aún no hacen falta.',
+        title: 'Frontend engineering',
+        body: 'Interfaces accesibles y rápidas, con sistemas de estilos consistentes y foco en el detalle de interacción.',
+        stack: 'Astro · React · Tailwind · HTML/CSS',
       },
       {
-        title: 'Entrego documentado',
-        body: 'Cada entrega incluye configuración, puesta en marcha y criterios de verificación para que otra persona pueda operarla.',
+        title: 'APIs y datos',
+        body: 'APIs REST con validación y errores explícitos; modelado SQL y consultas que aguantan datos reales.',
+        stack: 'Node · FastAPI · MySQL · SQLite',
       },
       {
-        title: 'Aviso de riesgos a tiempo',
-        body: 'Comunico los riesgos técnicos desde el principio, antes de que se conviertan en deuda.',
+        title: 'Infraestructura y entrega',
+        body: 'Contenedores, integración continua y despliegue en el borde. Automatizo lo que se repite.',
+        stack: 'Docker · CI/CD · Cloudflare Workers',
+      },
+      {
+        title: 'IA aplicada',
+        body: 'Recuperación aumentada y modelos locales para tareas concretas, sin depender de una caja negra.',
+        stack: 'Python · RAG · LLM locales',
+      },
+      {
+        title: 'Creative coding',
+        body: 'Sistemas generativos y arte procedural que uso para probar ideas de interfaz fuera de la plantilla.',
+        stack: 'Canvas · ASCII',
       },
     ],
   },

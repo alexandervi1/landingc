@@ -32,6 +32,7 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
       <nav class="nav-links" id="nav-menu" aria-label={navLabel} data-nav-menu>
         {hasProjects && <a class="label" href={anchor('proyectos')}>{dict.nav.projects}</a>}
         <a class="label" href={anchor('sobre-mi')}>{dict.nav.about}</a>
+        <a class="label" href={anchor('lab')}>{dict.nav.lab}</a>
         <a class="btn btn-ghost nav-cta-mobile" href={anchor('contacto')}>{dict.nav.cta}</a>
       </nav>
 

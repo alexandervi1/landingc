@@ -7,29 +7,29 @@
    `color-scheme` heredado. `html` sigue al sistema; `[data-theme]` fuerza la
    elección del usuario. El terminal conserva su paleta oscura en ambos temas. */
 @theme {
-  --color-canvas: light-dark(#f4f4ee, #0d0d24);
-  --color-canvas-2: light-dark(#e8e8df, #19192e);
-  --color-ink: light-dark(#0d0d24, #f2f2f2);
-  --color-ink-muted: light-dark(#4f4f6e, #9a9ac4);
-  --color-line: light-dark(#d2d2c6, #2a2a45);
-  --color-line-strong: light-dark(#7b7b70, #64648f);
-  --color-blue: #0000f2;
-  --color-blue-lift: light-dark(#0000c8, #8a8aff);
-  --color-on-blue: #ffffff;
-  --color-accent: light-dark(#0000c8, #f2f200);
-  --color-focus: light-dark(#0000c8, #f2f200);
+  --color-canvas: light-dark(#f4f3ef, #111110);
+  --color-canvas-2: light-dark(#ffffff, #1a1a18);
+  --color-ink: light-dark(#20201e, #f0efea);
+  --color-ink-muted: light-dark(#6b6862, #aaa8a0);
+  --color-line: light-dark(#deddd7, #33332f);
+  --color-line-strong: light-dark(#7b7770, #6f6b64);
+  --color-action: light-dark(#20201e, #f0efea);
+  --color-on-action: light-dark(#f4f3ef, #111110);
+  --color-link: light-dark(#7a4a38, #c9a596);
+  --color-accent: light-dark(#7a4a38, #c9a596);
+  --color-focus: light-dark(#20201e, #f0efea);
   --color-danger: light-dark(#b3261e, #ff9d9d);
-  --color-highlight: #f2f200;
-  --color-highlight-ink: #0d0d24;
-  --color-grid: light-dark(rgba(13, 13, 36, 0.12), rgba(42, 42, 69, 0.35));
-  --color-hero-glow: light-dark(rgba(0, 0, 194, 0.1), rgba(0, 0, 242, 0.45));
+  --color-success: light-dark(#5f6b60, #899789);
+  --color-art: light-dark(#4f4840, #cbc6bd);
+  --color-highlight: light-dark(#deddd7, #3a3a34);
+  --color-highlight-ink: light-dark(#20201e, #f0efea);
 
-  --terminal-bg: #19192e;
-  --terminal-ink: #f2f2f2;
-  --terminal-ink-muted: #9a9ac4;
-  --terminal-line: #2a2a45;
-  --terminal-accent: #f2f200;
-  --terminal-blue: #8a8aff;
+  --terminal-bg: light-dark(#ffffff, #1a1a18);
+  --terminal-ink: light-dark(#20201e, #f0efea);
+  --terminal-ink-muted: light-dark(#6b6862, #aaa8a0);
+  --terminal-line: light-dark(#deddd7, #33332f);
+  --terminal-accent: light-dark(#7a4a38, #c9a596);
+  --terminal-secondary: light-dark(#5f6b60, #899789);
 
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
@@ -141,9 +141,9 @@
   }
 
   .btn-primary {
-    background: var(--color-blue);
-    color: var(--color-on-blue);
-    border-color: var(--color-blue);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    border-color: var(--color-action);
   }
 
   .btn-primary:hover {

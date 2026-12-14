@@ -1,0 +1,103 @@
+---
+import type { Dict } from '../i18n/types';
+
+interface Props {
+  dict: Dict;
+  number: number;
+}
+
+const { dict, number } = Astro.props;
+const groups = dict.engineering.groups;
+---
+
+<section id="engineering" class="section hairline">
+  <div class="wrap">
+    <p class="label">{String(number).padStart(2, '0')} — {dict.engineering.label}</p>
+    <h2 class="display engineering-title">{dict.engineering.heading}</h2>
+    <p class="engineering-intro">{dict.engineering.intro}</p>
+
+    <ol class="groups">
+      {
+        groups.map((group, index) => (
+          <li class="group">
+            <span class="label index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="group-title">{group.title}</h3>
+            <div class="group-detail">
+              <p class="group-body">{group.body}</p>
+              <p class="label group-stack">{group.stack}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .engineering-title {
+    margin-top: 16px;
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+
+  .engineering-intro {
+    margin-top: 16px;
+    max-width: 52ch;
+    color: var(--color-ink-muted);
+  }
+
+  .groups {
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px 20px;
+    padding-block: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .index {
+    padding-top: 5px;
+    color: var(--color-accent);
+  }
+
+  .group-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .group-detail {
+    grid-column: 2;
+  }
+
+  .group-body {
+    max-width: 60ch;
+    font-size: 15px;
+    color: var(--color-ink-muted);
+  }
+
+  .group-stack {
+    margin-top: 12px;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 900px) {
+    .group {
+      grid-template-columns: 56px 240px 1fr;
+      gap: 40px;
+      padding-block: 28px;
+    }
+
+    .group-detail {
+      grid-column: auto;
+    }
+  }
+</style>

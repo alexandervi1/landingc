@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
+import Lab from '../components/Lab.astro';
+import Engineering from '../components/Engineering.astro';
 import About from '../components/About.astro';
-import Method from '../components/Method.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { es } from '../i18n/es';
@@ -19,8 +20,9 @@ const numbers = sectionNumbers(visibleProjects().length > 0);
   <main id="main">
     <Hero dict={es} showProjects={numbers.projects > 0} />
     {numbers.projects > 0 && <Projects dict={es} locale="es" number={numbers.projects} />}
+    <Lab dict={es} number={numbers.lab} />
+    <Engineering dict={es} number={numbers.engineering} />
     <About dict={es} number={numbers.about} />
-    <Method dict={es} number={numbers.method} />
     <Contact dict={es} locale="es" number={numbers.contact} />
   </main>
   <Footer dict={es} locale="es" />

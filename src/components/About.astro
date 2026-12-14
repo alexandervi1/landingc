@@ -193,8 +193,16 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
   }
 
   .chip-daily {
-    border-left: 3px solid var(--color-accent);
-    padding-left: 10px;
+    border-color: var(--color-ink);
+    padding-left: 12px;
+  }
+
+  .chip-daily::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    background: var(--color-accent);
   }
 
   .chip-known {

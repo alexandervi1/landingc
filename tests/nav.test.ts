@@ -3,6 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Nav from '../src/components/Nav.astro';
 import About from '../src/components/About.astro';
 import Contact from '../src/components/Contact.astro';
+import Lab from '../src/components/Lab.astro';
 import Projects from '../src/components/Projects.astro';
 import { es } from '../src/i18n/es';
 import { en } from '../src/i18n/en';
@@ -14,6 +15,7 @@ const homeSections = async (dict: typeof es, locale: 'es' | 'en') => {
   const parts = [
     await container.renderToString(About, { props: { dict, number: 1 } }),
     await container.renderToString(Contact, { props: { dict, locale, number: 3 } }),
+    await container.renderToString(Lab, { props: { dict, number: 1 } }),
   ];
   if (visibleProjects().length > 0) {
     parts.push(await container.renderToString(Projects, { props: { dict, locale, number: 2 } }));
@@ -62,6 +64,13 @@ describe('menu de navegacion', () => {
         expect(home).toContain(`id="${id}"`);
       }
     }
+  });
+
+  it('enlaza al laboratorio creativo en la portada', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Nav, { props: { dict: es, locale: 'es' } });
+
+    expect(html).toContain('href="/#lab"');
   });
 
   it('mantiene la marca y el selector de idioma en la portada correcta', async () => {

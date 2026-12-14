@@ -6,14 +6,17 @@ export type SocialId = 'github' | 'linkedin';
 export interface Dict {
   meta: { title: string; description: string };
   a11y: { skip: string; menu: string; themeToLight: string; themeToDark: string };
-  nav: { projects: string; about: string; cta: string };
+  nav: { projects: string; about: string; lab: string; cta: string };
   hero: {
-    eyebrow: string;
+    role: string;
     title: [string, string, string];
     lead: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    terminal: { label: string; blocks: { cmd: string; out: string }[] };
+    artLabel: string;
+    artMeta: string;
+    artAlt: string;
+    scroll: string;
   };
   projects: {
     label: string;
@@ -40,10 +43,34 @@ export interface Dict {
     stack: { daily: string; known: string };
     cta: { email: string; github: string; linkedin: string };
   };
-  method: {
+  lab: {
     label: string;
     heading: string;
-    steps: { title: string; body: string }[];
+    intro: string;
+    experiments: {
+      ascii: {
+        number: string;
+        title: string;
+        body: string;
+        tags: string[];
+        density: string;
+        contrast: string;
+        alt: string;
+      };
+      optical: {
+        number: string;
+        title: string;
+        body: string;
+        tags: string[];
+        alt: string;
+      };
+    };
+  };
+  engineering: {
+    label: string;
+    heading: string;
+    intro: string;
+    groups: { title: string; body: string; stack: string }[];
   };
   // Notas: cuando existan artículos propios, añadir aquí un bloque `notes`
   // y una sección <Notes /> entre Projects y Contact en ambas páginas.
