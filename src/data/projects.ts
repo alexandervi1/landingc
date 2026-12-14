@@ -70,7 +70,7 @@ export const projects: Project[] = [
         summary:
           'Prototipo de investigación experimental con cinco actividades guiadas (Pinza, Bandeja, Sonrisa, Cóndor y Semáforo). Cada resultado muestra sus unidades y la calidad de la captura; lo que no se pudo medir bien aparece como "No evaluable" en vez de un número inventado. No es una prueba clínica ni una herramienta de diagnóstico.',
         context:
-          'Dar a adultos una forma sencilla de registrar desde el móvil su motricidad fina, estabilidad, expresión y atención, con mediciones claras y sin enviar datos a ningún servidor.',
+          'Dar a adultos una forma sencilla de registrar desde el móvil su motricidad fina, estabilidad, expresión y atención, con mediciones claras, procesamiento local y sin cuenta.',
         role: 'Líder del equipo y frontend: flujo, Cóndor y Semáforo.',
         decision:
           'Todo se procesa en el dispositivo y se guarda en el navegador (IndexedDB): no hay cuenta ni se suben audio o video.',
@@ -83,7 +83,7 @@ export const projects: Project[] = [
         summary:
           'An experimental research prototype with five guided activities (Pinch, Tray, Smile, Condor and Traffic light). Each result shows its units and capture quality; anything that could not be measured well is marked "Not evaluable" instead of a made-up number. It is not a clinical test or a diagnostic tool.',
         context:
-          'Give adults a simple way to record their fine motor control, stability, expression and attention from their phone, with clear measurements and no data leaving the device.',
+          'Give adults a simple way to record their fine motor control, stability, expression and attention from their phone, with clear measurements, local processing and no account.',
         role: 'Team lead and frontend developer: flow, Condor and Traffic Light.',
         decision:
           'All processing happens on the device, with storage in the browser (IndexedDB): no account, and no audio or video is uploaded.',
