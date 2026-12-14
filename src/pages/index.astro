@@ -11,7 +11,7 @@ import { es } from '../i18n/es';
 import { sectionNumbers } from '../i18n/utils';
 import { visibleProjects } from '../data/projects';
 
-const numbers = sectionNumbers(visibleProjects().length > 0);
+const numbers = sectionNumbers(visibleProjects(import.meta.env.DEV).length > 0);
 ---
 
 <Base locale="es" title={es.meta.title} description={es.meta.description} skipLabel={es.a11y.skip}>

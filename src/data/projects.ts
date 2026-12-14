@@ -19,6 +19,16 @@ export interface Project {
   year: string;
   stack: string[];
   links: { demo?: string; repo?: string };
+  /** Ejemplo editable: se muestra en desarrollo y se excluye del build de producción. */
+  placeholder?: boolean;
+  image?: Record<Locale, { src: string; alt: string }>;
+  preview?: Record<Locale, {
+    title: string;
+    problem: string;
+    stack: string;
+    demo: string;
+    repo: string;
+  }>;
   /** Intención explícita de publicar. La página solo existe si además el contenido está completo. */
   published: boolean;
   /** La tarjeta solo aparece en la home si además el contenido está completo. */
@@ -32,8 +42,35 @@ export const projects: Project[] = [
     year: '2025',
     stack: ['PHP', 'Laravel', 'MongoDB'],
     links: {},
+    placeholder: true,
+    image: {
+      es: {
+        src: '[REEMPLAZAR: ruta de la imagen del proyecto 1]',
+        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 1]',
+      },
+      en: {
+        src: '[REPLACE: path to project 1 image]',
+        alt: '[REPLACE: description of project 1 image]',
+      },
+    },
     published: false,
-    visibleOnHome: false,
+    visibleOnHome: true,
+    preview: {
+      es: {
+        title: '[REEMPLAZAR: nombre del proyecto 1]',
+        problem: '[REEMPLAZAR: frase del problema que resuelve]',
+        stack: '[REEMPLAZAR: stack tecnológico]',
+        demo: '[REEMPLAZAR: enlace a la demo]',
+        repo: '[REEMPLAZAR: enlace al repositorio]',
+      },
+      en: {
+        title: '[REPLACE: project 1 name]',
+        problem: '[REPLACE: one sentence describing the problem]',
+        stack: '[REPLACE: technology stack]',
+        demo: '[REPLACE: demo link]',
+        repo: '[REPLACE: repository link]',
+      },
+    },
     content: {
       es: {
         title: 'Módulo de cobro y reporte para servicio de parking',
@@ -67,8 +104,35 @@ export const projects: Project[] = [
     year: '2025',
     stack: ['PHP', 'MySQL'],
     links: {},
+    placeholder: true,
+    image: {
+      es: {
+        src: '[REEMPLAZAR: ruta de la imagen del proyecto 2]',
+        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 2]',
+      },
+      en: {
+        src: '[REPLACE: path to project 2 image]',
+        alt: '[REPLACE: description of project 2 image]',
+      },
+    },
     published: false,
-    visibleOnHome: false,
+    visibleOnHome: true,
+    preview: {
+      es: {
+        title: '[REEMPLAZAR: nombre del proyecto 2]',
+        problem: '[REEMPLAZAR: frase del problema que resuelve]',
+        stack: '[REEMPLAZAR: stack tecnológico]',
+        demo: '[REEMPLAZAR: enlace a la demo]',
+        repo: '[REEMPLAZAR: enlace al repositorio]',
+      },
+      en: {
+        title: '[REPLACE: project 2 name]',
+        problem: '[REPLACE: one sentence describing the problem]',
+        stack: '[REPLACE: technology stack]',
+        demo: '[REPLACE: demo link]',
+        repo: '[REPLACE: repository link]',
+      },
+    },
     content: {
       es: {
         title: 'Tienda en línea y panel de administración para un comercio de mariscos',
@@ -100,8 +164,35 @@ export const projects: Project[] = [
     year: '2024',
     stack: ['C#', 'Unity', 'Blender'],
     links: {},
+    placeholder: true,
+    image: {
+      es: {
+        src: '[REEMPLAZAR: ruta de la imagen del proyecto 3]',
+        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 3]',
+      },
+      en: {
+        src: '[REPLACE: path to project 3 image]',
+        alt: '[REPLACE: description of project 3 image]',
+      },
+    },
     published: false,
-    visibleOnHome: false,
+    visibleOnHome: true,
+    preview: {
+      es: {
+        title: '[REEMPLAZAR: nombre del proyecto 3]',
+        problem: '[REEMPLAZAR: frase del problema que resuelve]',
+        stack: '[REEMPLAZAR: stack tecnológico]',
+        demo: '[REEMPLAZAR: enlace a la demo]',
+        repo: '[REEMPLAZAR: enlace al repositorio]',
+      },
+      en: {
+        title: '[REPLACE: project 3 name]',
+        problem: '[REPLACE: one sentence describing the problem]',
+        stack: '[REPLACE: technology stack]',
+        demo: '[REPLACE: demo link]',
+        repo: '[REPLACE: repository link]',
+      },
+    },
     content: {
       es: {
         title: 'Juego interactivo para parques de energía hidroeléctrica',
@@ -136,6 +227,7 @@ const filled = (value: string | undefined): boolean =>
 export const REQUIRED_FIELDS = ['title', 'context', 'role', 'decision', 'result', 'precision'] as const;
 
 export function isPublished(project: Project): boolean {
+  if (project.placeholder) return false;
   if (!project.published) return false;
   if (!filled(project.year) || project.stack.length === 0) return false;
 
@@ -151,7 +243,12 @@ export function isVisibleOnHome(project: Project): boolean {
   return project.visibleOnHome && isPublished(project);
 }
 
-export const visibleProjects = (): Project[] => projects.filter(isVisibleOnHome);
+export const visibleProjects = (includePlaceholders = false): Project[] =>
+  projects.filter(
+    (project) =>
+      isVisibleOnHome(project) ||
+      (includePlaceholders && project.placeholder === true && project.visibleOnHome)
+  );
 
 export const projectPath = (project: Project, locale: Locale): string =>
   locale === 'es' ? `/proyectos/${project.id}/` : `/en/projects/${project.id}/`;

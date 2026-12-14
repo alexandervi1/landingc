@@ -8,7 +8,7 @@ const TARGETS = process.argv.length > 2 ? process.argv.slice(2) : ['src/i18n', '
 const PROJECTS_FILE = 'src/data/projects.ts';
 
 const RULES = [
-  { name: 'texto provisional "Placeholder"', test: (line) => /placeholder/i.test(line) },
+  { name: 'texto provisional "Placeholder"', test: (line) => /['"][^'"]*placeholder[^'"]*['"]/i.test(line) },
   { name: "enlace muerto href='#'", test: (line) => /href\s*:\s*['"]#['"]/.test(line) },
 ];
 
@@ -68,18 +68,39 @@ for (const dir of TARGETS) {
 // Un caso marcado como publicado o visible no puede tener campos pendientes ni vacíos.
 const projectsSource = await readFile(PROJECTS_FILE, 'utf8').catch(() => null);
 if (projectsSource) {
+  for (const match of projectsSource.matchAll(/placeholder:\s*true/g)) {
+    const block = enclosingBlock(projectsSource, match.index);
+    if (block && /published:\s*true/.test(block.text)) {
+      const line = projectsSource.slice(0, block.start).split('\n').length;
+      problems.push(`${PROJECTS_FILE}:${line}  ejemplo placeholder marcado como publicado`);
+    }
+  }
+
   for (const match of projectsSource.matchAll(/(published|visibleOnHome):\s*true/g)) {
     const block = enclosingBlock(projectsSource, match.index);
     if (!block) continue;
 
     const line = projectsSource.slice(0, block.start).split('\n').length;
     const flag = match[1];
-    if (/\[COMPLETAR\]|\bPENDING\b/.test(block.text)) {
+    const isDevelopmentPlaceholder = /placeholder:\s*true/.test(block.text);
+    if (
+      /\[COMPLETAR\]|\bPENDING\b/.test(block.text) &&
+      (flag === 'published' || !isDevelopmentPlaceholder)
+    ) {
       problems.push(`${PROJECTS_FILE}:${line}  caso con ${flag}: true y campos [COMPLETAR]`);
     }
     if (/:\s*(''|"")\s*[,}]/.test(block.text)) {
       problems.push(`${PROJECTS_FILE}:${line}  caso con ${flag}: true y campo vacío`);
     }
+  }
+}
+
+if (projectsSource) {
+  const placeholderCount = [...projectsSource.matchAll(/placeholder:\s*true/g)].length;
+  if (placeholderCount > 0) {
+    console.warn(
+      `⚠ ${placeholderCount} proyectos placeholder se muestran solo en desarrollo y se excluyen del build de producción.`
+    );
   }
 }
 

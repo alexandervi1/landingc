@@ -11,7 +11,7 @@ interface Props {
 const { locale, dict } = Astro.props;
 const navLabel = locale === 'es' ? 'Navegación principal' : 'Main navigation';
 const langLabel = locale === 'es' ? 'Idioma' : 'Language';
-const hasProjects = visibleProjects().length > 0;
+const hasProjects = visibleProjects(import.meta.env.DEV).length > 0;
 // Las anclas se resuelven contra la portada del idioma actual: el menú también
 // se renderiza en /privacidad y /en/privacy, donde esas secciones no existen.
 const home = localePath(locale);

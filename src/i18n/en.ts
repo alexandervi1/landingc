@@ -38,6 +38,8 @@ export const en: Dict = {
       stack: 'Stack',
       year: 'Year',
       links: 'Links',
+      demo: 'Demo',
+      repo: 'Repository',
     },
   },
   about: {

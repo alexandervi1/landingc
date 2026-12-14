@@ -32,6 +32,8 @@ export interface Dict {
       stack: string;
       year: string;
       links: string;
+      demo: string;
+      repo: string;
     };
   };
   about: {
