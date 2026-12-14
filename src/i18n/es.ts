@@ -51,7 +51,7 @@ export const es: Dict = {
       { label: 'Experiencia', value: 'Freelance desde 2024, en equipo con otros desarrolladores' },
       { label: 'Modalidad', value: 'Remoto · UTC-5' },
       { label: 'Ubicación', value: 'Ecuador' },
-      { label: 'Idiomas', value: 'Español nativo · Inglés en preparación para B2' },
+      { label: 'Idiomas', value: 'Español nativo · Inglés técnico, B1 en camino a B2' },
       { label: 'Disponibilidad', value: 'Abierto a proyectos freelance' },
     ],
     paragraphs: [
