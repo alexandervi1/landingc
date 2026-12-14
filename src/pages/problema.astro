@@ -1,0 +1,16 @@
+---
+import StatusPage from '../components/StatusPage.astro';
+import { es } from '../i18n/es';
+---
+
+<StatusPage
+  locale="es"
+  dict={es}
+  title="No se pudo enviar — Alexander Villalva"
+  description="El mensaje no se ha podido enviar."
+  heading="No se pudo enviar"
+  message="Ha fallado el envío. Vuelve al formulario e inténtalo otra vez, o escríbeme directamente."
+  backHref="/#contacto"
+  backLabel="Volver al formulario"
+  email={es.contact.emailCta}
+/>

@@ -14,6 +14,12 @@ export function alternatePath(pathname: string, target: Locale): string {
   if (path === '/privacidad' || path === '/en/privacy') {
     return toEs ? '/privacidad' : '/en/privacy';
   }
+  if (path === '/gracias' || path === '/en/thanks') {
+    return toEs ? '/gracias' : '/en/thanks';
+  }
+  if (path === '/problema' || path === '/en/send-error') {
+    return toEs ? '/problema' : '/en/send-error';
+  }
   if (path === '/proyectos' || path === '/en/projects') {
     return toEs ? '/proyectos' : '/en/projects';
   }

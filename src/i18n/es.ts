@@ -104,7 +104,12 @@ export const es: Dict = {
         'Has enviado varios mensajes seguidos. Espera un minuto y vuelve a intentarlo; lo escrito sigue aquí.',
       errorNetwork:
         'No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo; lo escrito sigue aquí.',
-      noscript: 'El formulario necesita JavaScript activo. Escríbeme a',
+      errorName: 'Escribe tu nombre (mínimo 2 caracteres).',
+      errorEmail: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+      errorMessage: 'Cuéntame un poco más: al menos 20 caracteres.',
+      errorConsent: 'Marca la casilla para aceptar el aviso de privacidad.',
+      noscript:
+        'El formulario también funciona sin JavaScript: al enviarlo irás a una página de confirmación. Si prefieres no usarlo, escríbeme a',
       consent: {
         lead: 'Acepto el',
         link: 'aviso de privacidad',

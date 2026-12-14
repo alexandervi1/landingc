@@ -104,7 +104,12 @@ export const en: Dict = {
         'You have sent several messages in a row. Wait a minute and try again; your text is still here.',
       errorNetwork:
         'Could not reach the server. Check your connection and try again; your text is still here.',
-      noscript: 'The form needs JavaScript. Email me at',
+      errorName: 'Enter your name (at least 2 characters).',
+      errorEmail: 'Enter a valid email, for example name@domain.com.',
+      errorMessage: 'Tell me a bit more: at least 20 characters.',
+      errorConsent: 'Tick the box to accept the privacy notice.',
+      noscript:
+        'The form also works without JavaScript: submitting it takes you to a confirmation page. If you would rather not use it, email me at',
       consent: {
         lead: 'I accept the',
         link: 'privacy notice',

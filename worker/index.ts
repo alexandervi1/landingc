@@ -1,5 +1,7 @@
 // Worker de Cloudflare: expone /api/contact y delega el resto a los assets
 // estáticos generados por Astro.
+import { CONTACT_RULES } from '../src/lib/contact-rules';
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
@@ -14,10 +16,6 @@ interface Ctx {
 const CONTACT_PATH = '/api/contact';
 const RATE_WINDOW_MS = 60 * 1000;
 const MIN_FILL_MS = 3000;
-const MAX_NAME = 80;
-const MAX_MESSAGE = 2000;
-const MIN_MESSAGE = 20;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Cloudflare expone `caches.default`; el lib DOM no declara esa propiedad.
 const cacheStorage = globalThis.caches as (CacheStorage & { default?: Cache }) | undefined;
@@ -44,7 +42,27 @@ export async function handleContact(request: Request, env: Env, ctx: Ctx): Promi
 
   const contentType = request.headers.get('content-type') ?? '';
   const isFormPost = contentType.includes('application/x-www-form-urlencoded');
-  const done = () => Response.redirect(new URL('/#contacto', request.url).href, 303);
+
+  // Sin JS el navegador envía el formulario completo: se responde con una
+  // página de resultado del idioma de origen, no con el formulario vacío.
+  const formResult = (outcome: 'ok' | 'error'): Response => {
+    const referer = request.headers.get('referer');
+    let isEnglish = false;
+    if (referer) {
+      try {
+        isEnglish = new URL(referer).pathname.startsWith('/en/');
+      } catch {
+        isEnglish = false;
+      }
+    }
+
+    const paths =
+      outcome === 'ok'
+        ? { es: '/gracias/', en: '/en/thanks/' }
+        : { es: '/problema/', en: '/en/send-error/' };
+
+    return Response.redirect(new URL(paths[isEnglish ? 'en' : 'es'], request.url).href, 303);
+  };
 
   let body: Record<string, unknown>;
   if (isFormPost) {
@@ -57,32 +75,36 @@ export async function handleContact(request: Request, env: Env, ctx: Ctx): Promi
     body = parsed as Record<string, unknown>;
   }
 
-  const name = readField(body, 'name').slice(0, MAX_NAME);
-  const email = readField(body, 'email').slice(0, 200);
-  const message = readField(body, 'message').slice(0, MAX_MESSAGE);
+  const name = readField(body, 'name').slice(0, CONTACT_RULES.name.max);
+  const email = readField(body, 'email').slice(0, CONTACT_RULES.email.max);
+  const message = readField(body, 'message').slice(0, CONTACT_RULES.message.max);
   const honeypot = readField(body, 'website');
   const elapsed = Number(body.elapsed);
 
   // Bot: campo trampa relleno o envío demasiado rápido. Respuesta idéntica a la de éxito.
   const tooFast = !isFormPost && (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS);
   if (honeypot !== '' || tooFast) {
-    return isFormPost ? done() : json({ ok: true });
+    return isFormPost ? formResult('ok') : json({ ok: true });
   }
 
-  if (name.length < 2 || !EMAIL_PATTERN.test(email) || message.length < MIN_MESSAGE) {
-    return isFormPost ? done() : json({ error: 'invalid_fields' }, 422);
+  if (
+    name.length < CONTACT_RULES.name.min ||
+    !CONTACT_RULES.emailPattern.test(email) ||
+    message.length < CONTACT_RULES.message.min
+  ) {
+    return isFormPost ? formResult('error') : json({ error: 'invalid_fields' }, 422);
   }
 
   // Consentimiento explícito: la casilla debe llegar marcada.
   const consent = readField(body, 'consent');
   if (consent !== '1' && consent !== 'true' && consent !== 'on') {
-    return isFormPost ? done() : json({ error: 'consent_required' }, 422);
+    return isFormPost ? formResult('error') : json({ error: 'consent_required' }, 422);
   }
 
   const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
   const rateKey = new Request(`https://contact-rate.internal/${encodeURIComponent(ip)}`);
   if (cache && (await cache.match(rateKey))) {
-    return isFormPost ? done() : json({ error: 'rate_limited' }, 429);
+    return isFormPost ? formResult('error') : json({ error: 'rate_limited' }, 429);
   }
   if (cache) {
     ctx.waitUntil(
@@ -94,7 +116,7 @@ export async function handleContact(request: Request, env: Env, ctx: Ctx): Promi
   }
 
   const apiKey = env.RESEND_API_KEY;
-  if (!apiKey) return isFormPost ? done() : json({ error: 'not_configured' }, 503);
+  if (!apiKey) return isFormPost ? formResult('error') : json({ error: 'not_configured' }, 503);
 
   const to = env.CONTACT_TO ?? 'hola@alexandervillalva.uk';
   const from = env.CONTACT_FROM ?? 'Alexander Villalva <hola@alexandervillalva.uk>';
@@ -113,10 +135,10 @@ export async function handleContact(request: Request, env: Env, ctx: Ctx): Promi
 
   if (!sent.ok) {
     console.warn('contact: Resend status', sent.status);
-    return isFormPost ? done() : json({ error: 'send_failed' }, 502);
+    return isFormPost ? formResult('error') : json({ error: 'send_failed' }, 502);
   }
 
-  return isFormPost ? done() : json({ ok: true });
+  return isFormPost ? formResult('ok') : json({ ok: true });
 }
 
 export default {

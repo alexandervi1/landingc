@@ -11,6 +11,7 @@ interface Props {
   alternateEs?: string;
   alternateEn?: string;
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   alternateEs = '/',
   alternateEn = '/en/',
   jsonLd,
+  noindex = false,
 } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://alexandervillalva.uk');
 const canonical = new URL(Astro.url.pathname, siteUrl);
@@ -63,6 +65,7 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={alternateEsUrl} />
     <link rel="alternate" hreflang="en" href={alternateEnUrl} />

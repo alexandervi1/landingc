@@ -63,6 +63,10 @@ export interface Dict {
       errorValidation: string;
       errorRate: string;
       errorNetwork: string;
+      errorName: string;
+      errorEmail: string;
+      errorMessage: string;
+      errorConsent: string;
       noscript: string;
       consent: { lead: string; link: string; tail: string };
       altLead: string;

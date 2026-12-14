@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import type { Dict, Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  dict: Dict;
+  title: string;
+  description: string;
+  heading: string;
+  message: string;
+  backHref: string;
+  backLabel: string;
+  email: string;
+}
+
+const { locale, dict, title, description, heading, message, backHref, backLabel, email } =
+  Astro.props;
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  skipLabel={dict.a11y.skip}
+  noindex
+>
+  <Nav locale={locale} dict={dict} />
+  <main id="main" class="section">
+    <div class="wrap status-inner">
+      <h1 class="display status-title">{heading}</h1>
+      <p class="status-message">{message}</p>
+      <div class="status-actions">
+        <a class="btn btn-primary" href={backHref}>{backLabel}</a>
+        <a class="status-email" href={`mailto:${email}`}>{email}</a>
+      </div>
+    </div>
+  </main>
+  <Footer dict={dict} locale={locale} />
+</Base>
+
+<style>
+  .status-inner {
+    max-width: 640px;
+  }
+
+  .status-title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  .status-message {
+    margin-top: 20px;
+    max-width: 52ch;
+    color: var(--color-ink-muted);
+  }
+
+  .status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .status-email {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .status-email:hover {
+    color: var(--color-accent);
+  }
+</style>

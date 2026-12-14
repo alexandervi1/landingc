@@ -1,0 +1,16 @@
+---
+import StatusPage from '../../components/StatusPage.astro';
+import { en } from '../../i18n/en';
+---
+
+<StatusPage
+  locale="en"
+  dict={en}
+  title="Message sent — Alexander Villalva"
+  description="Your message has been sent."
+  heading="Message sent"
+  message="Thanks for writing. I reply within 24 hours."
+  backHref="/en/"
+  backLabel="Back to home"
+  email={en.contact.emailCta}
+/>

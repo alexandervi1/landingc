@@ -1,6 +1,7 @@
 ---
 import type { Dict, Locale } from '../i18n/types';
 import { links } from '../data/site';
+import { CONTACT_RULES } from '../lib/contact-rules';
 
 interface Props {
   dict: Dict;
@@ -44,20 +45,51 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
         data-str-error-validation={form.errorValidation}
         data-str-error-rate={form.errorRate}
         data-str-error-network={form.errorNetwork}
+        data-str-error-name={form.errorName}
+        data-str-error-email={form.errorEmail}
+        data-str-error-message={form.errorMessage}
+        data-str-error-consent={form.errorConsent}
       >
         <div class="field">
           <label class="label" for="cf-name">{form.name}</label>
-          <input id="cf-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" />
+          <input
+            id="cf-name"
+            name="name"
+            type="text"
+            required
+            minlength={CONTACT_RULES.name.min}
+            maxlength={CONTACT_RULES.name.max}
+            autocomplete="name"
+            aria-describedby="cf-name-error"
+          />
+          <p class="field-error" id="cf-name-error" data-error-for="name"></p>
         </div>
 
         <div class="field">
           <label class="label" for="cf-email">{form.email}</label>
-          <input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email" />
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            required
+            maxlength={CONTACT_RULES.email.max}
+            autocomplete="email"
+            aria-describedby="cf-email-error"
+          />
+          <p class="field-error" id="cf-email-error" data-error-for="email"></p>
         </div>
 
         <div class="field">
           <label class="label" for="cf-message">{form.message}</label>
-          <textarea id="cf-message" name="message" rows="5" required minlength="20" maxlength="2000"></textarea>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows="5"
+            required
+            minlength={CONTACT_RULES.message.min}
+            maxlength={CONTACT_RULES.message.max}
+            aria-describedby="cf-message-error"></textarea>
+          <p class="field-error" id="cf-message-error" data-error-for="message"></p>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -66,10 +98,18 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
         </div>
 
         <div class="field field-consent">
-          <input id="cf-consent" name="consent" type="checkbox" value="1" required />
+          <input
+            id="cf-consent"
+            name="consent"
+            type="checkbox"
+            value="1"
+            required
+            aria-describedby="cf-consent-error"
+          />
           <label class="consent-label" for="cf-consent">
             {form.consent.lead} <a href={privacyHref} target="_blank" rel="noopener noreferrer">{form.consent.link}</a> {form.consent.tail}
           </label>
+          <p class="field-error" id="cf-consent-error" data-error-for="consent"></p>
         </div>
 
         <button class="btn btn-primary" type="submit">{form.submit}</button>
@@ -86,6 +126,9 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
 </section>
 
 <script>
+  import { invalidContactFields } from '../lib/contact-rules';
+  import type { ContactField, ContactValues } from '../lib/contact-rules';
+
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
   if (form) {
@@ -94,6 +137,9 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const started = Date.now();
 
+    // Con JS la validación es propia; sin JS siguen actuando required/minlength.
+    form.noValidate = true;
+
     const strings = {
       sending: form.dataset.strSending ?? '',
       success: form.dataset.strSuccess ?? '',
@@ -101,6 +147,10 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
       errorValidation: form.dataset.strErrorValidation ?? '',
       errorRate: form.dataset.strErrorRate ?? '',
       errorNetwork: form.dataset.strErrorNetwork ?? '',
+      errorName: form.dataset.strErrorName ?? '',
+      errorEmail: form.dataset.strErrorEmail ?? '',
+      errorMessage: form.dataset.strErrorMessage ?? '',
+      errorConsent: form.dataset.strErrorConsent ?? '',
     };
 
     const setStatus = (text: string, state?: 'ok' | 'error') => {
@@ -114,8 +164,90 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
       if (errorEl) errorEl.textContent = text;
     };
 
+    type Field = {
+      key: ContactField;
+      input: HTMLInputElement | HTMLTextAreaElement;
+      error: HTMLElement | null;
+      message: string;
+    };
+
+    const defineField = (
+      key: ContactField,
+      selector: string,
+      message: string
+    ): Field | null => {
+      const input = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector);
+      if (!input) return null;
+
+      return {
+        key,
+        input,
+        error: form.querySelector<HTMLElement>(`[data-error-for="${key}"]`),
+        message,
+      };
+    };
+
+    const fields = [
+      defineField('name', '#cf-name', strings.errorName),
+      defineField('email', '#cf-email', strings.errorEmail),
+      defineField('message', '#cf-message', strings.errorMessage),
+      defineField('consent', '#cf-consent', strings.errorConsent),
+    ].filter((field): field is Field => field !== null);
+
+    const readValues = (): ContactValues => {
+      const get = (key: ContactField) => fields.find((field) => field.key === key)?.input;
+      const name = get('name');
+      const email = get('email');
+      const message = get('message');
+      const consent = get('consent');
+
+      return {
+        name: name?.value ?? '',
+        email: email?.value ?? '',
+        message: message?.value ?? '',
+        consent: consent instanceof HTMLInputElement && consent.checked,
+      };
+    };
+
+    const setFieldError = (field: Field, message: string) => {
+      if (field.error) field.error.textContent = message;
+      if (message) field.input.setAttribute('aria-invalid', 'true');
+      else field.input.removeAttribute('aria-invalid');
+    };
+
+    fields.forEach((field) => {
+      const revalidate = () => {
+        const invalid = invalidContactFields(readValues());
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+          setFieldError(field, invalid.includes(field.key) ? field.message : '');
+        }
+        if (invalid.length === 0) setError('');
+      };
+
+      field.input.addEventListener('input', revalidate);
+      field.input.addEventListener('change', revalidate);
+      field.input.addEventListener('blur', () => {
+        if (field.key === 'consent' || field.input.value.trim() === '') return;
+        const invalid = invalidContactFields(readValues());
+        setFieldError(field, invalid.includes(field.key) ? field.message : '');
+        if (invalid.length === 0) setError('');
+      });
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+
+      const invalid = invalidContactFields(readValues());
+      fields.forEach((field) =>
+        setFieldError(field, invalid.includes(field.key) ? field.message : '')
+      );
+
+      if (invalid.length > 0) {
+        setStatus('', 'error');
+        setError(strings.errorValidation);
+        fields.find((field) => field.key === invalid[0])?.input.focus();
+        return;
+      }
 
       const data = new FormData(form);
       const payload = {
@@ -139,6 +271,7 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
         });
         if (response.ok) {
           form.reset();
+          fields.forEach((field) => setFieldError(field, ''));
           setStatus(strings.success, 'ok');
           setError('');
         } else if (response.status === 422) {
@@ -340,6 +473,26 @@ const privacyHref = locale === 'es' ? '/privacidad' : '/en/privacy';
     font-size: 14px;
     line-height: 1.5;
     color: var(--color-danger);
+  }
+
+  .field-error {
+    margin-top: -2px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-danger);
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .field input[aria-invalid='true'],
+  .field textarea[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  .field-consent .field-error {
+    grid-column: 1 / -1;
   }
 
   .form-noscript {

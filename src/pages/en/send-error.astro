@@ -1,0 +1,16 @@
+---
+import StatusPage from '../../components/StatusPage.astro';
+import { en } from '../../i18n/en';
+---
+
+<StatusPage
+  locale="en"
+  dict={en}
+  title="Could not send — Alexander Villalva"
+  description="Your message could not be sent."
+  heading="Could not send"
+  message="The message could not be sent. Go back to the form and try again, or email me directly."
+  backHref="/en/#contacto"
+  backLabel="Back to the form"
+  email={en.contact.emailCta}
+/>

@@ -43,6 +43,24 @@ const post = (body: unknown, ip = '1.1.1.1') =>
     body: JSON.stringify(body),
   });
 
+const formBody = {
+  name: valid.name,
+  email: valid.email,
+  message: valid.message,
+  website: '',
+  consent: '1',
+};
+
+const formPost = (body: Record<string, string>, referer?: string) =>
+  new Request('https://example.com/api/contact', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/x-www-form-urlencoded',
+      ...(referer ? { referer } : {}),
+    },
+    body: new URLSearchParams(body).toString(),
+  });
+
 const mockResend = (status = 200) => {
   const spy = vi.fn(async (_url: string, _init: RequestInit) => new Response('{}', { status }));
   vi.stubGlobal('fetch', spy);
@@ -174,5 +192,40 @@ describe('handleContact', () => {
 
     expect(first.status).toBe(200);
     expect(second.status).toBe(200);
+  });
+
+  it('redirige al resultado en español cuando el formulario se envía sin JS', async () => {
+    mockResend();
+    const response = await handleContact(
+      formPost(formBody, 'https://example.com/#contacto'),
+      env,
+      ctx
+    );
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get('location')).toBe('https://example.com/gracias/');
+  });
+
+  it('redirige al resultado en inglés si el formulario venía de /en/', async () => {
+    mockResend();
+    const response = await handleContact(
+      formPost(formBody, 'https://example.com/en/#contacto'),
+      env,
+      ctx
+    );
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get('location')).toBe('https://example.com/en/thanks/');
+  });
+
+  it('manda los envíos sin JS inválidos a la página de error', async () => {
+    const response = await handleContact(
+      formPost({ ...formBody, message: 'corto' }, 'https://example.com/#contacto'),
+      env,
+      ctx
+    );
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get('location')).toBe('https://example.com/problema/');
   });
 });
