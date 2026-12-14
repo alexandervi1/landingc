@@ -58,6 +58,7 @@ export interface Dict {
     heading: string;
     lead: string;
     emailCta: string;
+    copy: { button: string; ariaLabel: string; copied: string; error: string };
     form: {
       name: string;
       email: string;
@@ -73,9 +74,7 @@ export interface Dict {
       errorEmail: string;
       errorMessage: string;
       errorConsent: string;
-      noscript: string;
       consent: { lead: string; link: string; tail: string };
-      altLead: string;
     };
     socials: { id: SocialId; label: string }[];
   };

@@ -19,7 +19,7 @@ export const en: Dict = {
     title: ['Software', 'that holds up', 'in production.'],
     lead: 'I am Alexander Villalva. I build complete web applications: data model, API, interface and deployment.',
     ctaPrimary: 'See projects',
-    ctaSecondary: 'Contact',
+    ctaSecondary: "Let's talk",
     artLabel: 'AV monogram',
     artMeta: 'ascii / raymarching',
     artAlt: 'The initials AV in 3D, drawn with ASCII characters in emerald, violet and gold.',
@@ -59,7 +59,7 @@ export const en: Dict = {
       'I work with explicit decisions and agreed scope.',
     ],
     stack: { known: 'Also worked with' },
-    cta: { email: 'Email me', github: 'GitHub', linkedin: 'LinkedIn' },
+    cta: { email: "Let's talk", github: 'GitHub', linkedin: 'LinkedIn' },
   },
   engineering: {
     label: 'Engineering',
@@ -103,6 +103,12 @@ export const en: Dict = {
     heading: 'Shall we build something?',
     lead: 'Open to freelance projects and remote collaborations. I reply within 24 hours.',
     emailCta: 'hola@alexandervillalva.uk',
+    copy: {
+      button: 'Copy',
+      ariaLabel: 'Copy email',
+      copied: 'Email copied to clipboard.',
+      error: 'Could not copy. Select the email and copy it.',
+    },
     form: {
       name: 'Name',
       email: 'Email',
@@ -110,7 +116,7 @@ export const en: Dict = {
       submit: 'Send message',
       sending: 'Sending…',
       success: 'Message sent. I reply within 24 hours.',
-      error: 'Could not send. Email me at hola@alexandervillalva.uk.',
+      error: 'Could not send. Please try again.',
       errorValidation:
         'Check the fields and the privacy box. Nothing you wrote has been cleared.',
       errorRate:
@@ -121,14 +127,11 @@ export const en: Dict = {
       errorEmail: 'Enter a valid email, for example name@domain.com.',
       errorMessage: 'Tell me a bit more: at least 20 characters.',
       errorConsent: 'Tick the box to accept the privacy notice.',
-      noscript:
-        'The form also works without JavaScript: submitting it takes you to a confirmation page. If you would rather not use it, email me at',
       consent: {
         lead: 'I accept the',
         link: 'privacy notice',
         tail: 'and the processing of my data to answer this message.',
       },
-      altLead: 'If you would rather not use the form, email me at',
     },
     socials: [
       { id: 'github', label: 'GitHub' },

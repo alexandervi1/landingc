@@ -19,7 +19,7 @@ export const es: Dict = {
     title: ['Software', 'que aguanta', 'producción.'],
     lead: 'Soy Alexander Villalva. Desarrollo aplicaciones web completas: modelo de datos, API, interfaz y despliegue.',
     ctaPrimary: 'Ver proyectos',
-    ctaSecondary: 'Contacto',
+    ctaSecondary: 'Hablemos',
     artLabel: 'Monograma AV',
     artMeta: 'ascii / raymarching',
     artAlt: 'Las iniciales AV en 3D, dibujadas con caracteres ASCII en esmeralda, violeta y oro.',
@@ -59,7 +59,7 @@ export const es: Dict = {
       'Trabajo con decisiones explícitas y alcance acordado.',
     ],
     stack: { known: 'También he trabajado con' },
-    cta: { email: 'Escríbeme', github: 'GitHub', linkedin: 'LinkedIn' },
+    cta: { email: 'Hablemos', github: 'GitHub', linkedin: 'LinkedIn' },
   },
   engineering: {
     label: 'Ingeniería',
@@ -104,6 +104,12 @@ export const es: Dict = {
     heading: '¿Construimos algo?',
     lead: 'Abierto a proyectos freelance y colaboraciones remotas. Respondo en menos de 24 horas.',
     emailCta: 'hola@alexandervillalva.uk',
+    copy: {
+      button: 'Copiar',
+      ariaLabel: 'Copiar correo',
+      copied: 'Correo copiado al portapapeles.',
+      error: 'No se pudo copiar. Selecciona el correo y cópialo.',
+    },
     form: {
       name: 'Nombre',
       email: 'Email',
@@ -111,7 +117,7 @@ export const es: Dict = {
       submit: 'Enviar mensaje',
       sending: 'Enviando…',
       success: 'Mensaje enviado. Te respondo en menos de 24 horas.',
-      error: 'No se pudo enviar. Escríbeme a hola@alexandervillalva.uk.',
+      error: 'No se pudo enviar. Inténtalo de nuevo.',
       errorValidation:
         'Revisa los campos y la casilla de privacidad. No se ha borrado nada de lo que escribiste.',
       errorRate:
@@ -122,14 +128,11 @@ export const es: Dict = {
       errorEmail: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
       errorMessage: 'Cuéntame un poco más: al menos 20 caracteres.',
       errorConsent: 'Marca la casilla para aceptar el aviso de privacidad.',
-      noscript:
-        'El formulario también funciona sin JavaScript: al enviarlo irás a una página de confirmación. Si prefieres no usarlo, escríbeme a',
       consent: {
         lead: 'Acepto el',
         link: 'aviso de privacidad',
         tail: 'y el tratamiento de mis datos para responder a este mensaje.',
       },
-      altLead: 'Si prefieres no usar el formulario, escríbeme a',
     },
     socials: [
       { id: 'github', label: 'GitHub' },

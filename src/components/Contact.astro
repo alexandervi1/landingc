@@ -21,7 +21,18 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
       <p class="label">{String(number).padStart(2, '0')} — {dict.contact.label}</p>
       <h2 class="display contact-title">{dict.contact.heading}</h2>
       <p class="contact-lead">{dict.contact.lead}</p>
-      <a class="email display" href={`mailto:${dict.contact.emailCta}`}>{dict.contact.emailCta}</a>
+      <div class="email-actions">
+        <a class="email display" href={`mailto:${dict.contact.emailCta}`}>{dict.contact.emailCta}</a>
+        <button
+          class="btn btn-ghost copy-button"
+          type="button"
+          aria-label={dict.contact.copy.ariaLabel}
+          data-copy-email={dict.contact.emailCta}
+          data-copy-success={dict.contact.copy.copied}
+          data-copy-error={dict.contact.copy.error}
+        >{dict.contact.copy.button}</button>
+      </div>
+      <p class="copy-feedback" data-copy-feedback aria-live="polite" aria-atomic="true"></p>
       {
         socials.length > 0 && (
           <div class="socials">
@@ -94,7 +105,7 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 
         <div class="hp" aria-hidden="true">
           <label for="cf-website">Website</label>
-          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          <input id="cf-website" name="website" type="text" aria-hidden="true" tabindex="-1" autocomplete="off" />
         </div>
 
         <div class="field field-consent">
@@ -113,13 +124,8 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
         </div>
 
         <button class="btn btn-primary" type="submit">{form.submit}</button>
-        <p class="form-alt">
-          {form.altLead}{' '}
-          <a href={`mailto:${dict.contact.emailCta}`}>{dict.contact.emailCta}</a>.
-        </p>
         <p class="form-status" data-contact-status aria-live="polite" aria-atomic="true"></p>
         <p class="form-error" data-contact-error aria-live="polite" aria-atomic="true"></p>
-        <noscript><p class="form-noscript">{form.noscript} <a href={`mailto:${dict.contact.emailCta}`}>{dict.contact.emailCta}</a>.</p></noscript>
       </form>
     </div>
   </div>
@@ -128,6 +134,18 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 <script>
   import { invalidContactFields } from '../lib/contact-rules';
   import type { ContactField, ContactValues } from '../lib/contact-rules';
+
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const copyFeedback = document.querySelector<HTMLElement>('[data-copy-feedback]');
+
+  copyButton?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.copyEmail ?? '');
+      if (copyFeedback) copyFeedback.textContent = copyButton.dataset.copySuccess ?? '';
+    } catch {
+      if (copyFeedback) copyFeedback.textContent = copyButton.dataset.copyError ?? '';
+    }
+  });
 
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
@@ -310,7 +328,9 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
   }
 
   .email {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-top: 32px;
     font-size: clamp(1.5rem, 3.4vw, 2.5rem);
     color: var(--color-ink);
@@ -334,8 +354,8 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
-    min-height: 24px;
+    min-width: 44px;
+    min-height: 44px;
     text-decoration: none;
     color: var(--color-ink-muted);
   }
@@ -349,6 +369,34 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     gap: 20px;
     margin-top: 48px;
     max-width: 560px;
+  }
+
+  .email-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .email-actions .email {
+    margin-top: 0;
+  }
+
+  .copy-button {
+    display: none;
+    min-height: 44px;
+  }
+
+  html.js .copy-button {
+    display: inline-flex;
+  }
+
+  .copy-feedback {
+    min-height: 24px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--color-ink-muted);
   }
 
   .field {
@@ -440,23 +488,16 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     text-underline-offset: 3px;
   }
 
+  @media (max-width: 767px) {
+    .consent-label a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      vertical-align: middle;
+    }
+  }
+
   .consent-label a:hover {
-    color: var(--color-accent);
-  }
-
-  .form-alt {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--color-ink-muted);
-  }
-
-  .form-alt a {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .form-alt a:hover {
     color: var(--color-accent);
   }
 
@@ -493,12 +534,6 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 
   .field-consent .field-error {
     grid-column: 1 / -1;
-  }
-
-  .form-noscript {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--color-ink-muted);
   }
 
   @media (max-width: 640px) {
