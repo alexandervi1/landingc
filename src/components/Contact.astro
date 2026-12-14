@@ -369,7 +369,7 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     border-radius: 0;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
 
@@ -499,5 +499,12 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     margin-top: 8px;
     font-size: 14px;
     color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 640px) {
+    .contact-form button {
+      justify-content: center;
+      width: 100%;
+    }
   }
 </style>

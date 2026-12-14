@@ -57,12 +57,6 @@ const staticFrame = initialsFieldToText(
     </figure>
   </div>
 
-  <div class="wrap">
-    <a class="hero-scroll" href={showProjects ? '#proyectos' : '#engineering'}>
-      <span class="label">{dict.hero.scroll}</span>
-      <span class="hero-scroll-line" aria-hidden="true"></span>
-    </a>
-  </div>
 </section>
 
 <script>
@@ -319,7 +313,7 @@ const staticFrame = initialsFieldToText(
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(72px, 12vh, 128px) clamp(48px, 8vh, 80px);
+    padding-block: clamp(48px, 9vh, 96px) clamp(40px, 7vh, 72px);
     overflow: clip;
   }
 
@@ -414,32 +408,10 @@ const staticFrame = initialsFieldToText(
     border-top: 1px solid var(--color-line);
   }
 
-  .hero-scroll {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 48px;
-    text-decoration: none;
-  }
-
-  .hero-scroll .label {
-    color: var(--color-ink-muted);
-  }
-
-  .hero-scroll-line {
-    display: block;
-    width: 1px;
-    height: 28px;
-    background: var(--color-line-strong);
-  }
-
-  .hero-scroll:hover .label {
-    color: var(--color-ink);
-  }
-
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .hero-grid {
       grid-template-columns: repeat(12, 1fr);
+      gap: 40px;
     }
 
     .hero-copy {
@@ -448,6 +420,10 @@ const staticFrame = initialsFieldToText(
 
     .hero-art {
       grid-column: span 6;
+    }
+
+    .monogram {
+      height: clamp(300px, 40vw, 440px);
     }
   }
 

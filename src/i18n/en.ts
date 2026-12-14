@@ -22,7 +22,6 @@ export const en: Dict = {
     artLabel: 'AV monogram',
     artMeta: 'ascii / raymarching',
     artAlt: 'The initials AV in 3D, drawn with ASCII characters in emerald, violet and gold.',
-    scroll: 'Scroll',
   },
   projects: {
     label: 'Projects',

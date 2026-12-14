@@ -16,7 +16,6 @@ export interface Dict {
     artLabel: string;
     artMeta: string;
     artAlt: string;
-    scroll: string;
   };
   projects: {
     label: string;

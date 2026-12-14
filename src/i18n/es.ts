@@ -22,7 +22,6 @@ export const es: Dict = {
     artLabel: 'Monograma AV',
     artMeta: 'ascii / raymarching',
     artAlt: 'Las iniciales AV en 3D, dibujadas con caracteres ASCII en esmeralda, violeta y oro.',
-    scroll: 'Desplázate',
   },
   projects: {
     label: 'Proyectos',

@@ -220,8 +220,8 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--color-line-strong);
     background: transparent;
@@ -264,8 +264,8 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--color-line-strong);
     background: transparent;
@@ -322,6 +322,15 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
       gap: 14px;
     }
 
+    .lang-link {
+      min-width: 32px;
+      min-height: 32px;
+    }
+
+    .nav-cta-mobile {
+      height: 44px;
+    }
+
     .nav-links {
       position: absolute;
       top: 100%;
@@ -351,6 +360,11 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
   }
 
   @media (min-width: 768px) {
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+    }
+
     .brand-name {
       position: static;
       width: auto;

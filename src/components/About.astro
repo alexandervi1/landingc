@@ -103,7 +103,6 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
     object-fit: cover;
     object-position: 55% 30%;
     height: auto;
-    border: 1px solid var(--color-line-strong);
   }
 
   .about-title {
@@ -196,20 +195,37 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
     background: var(--color-line-strong);
   }
 
-  @media (min-width: 1024px) {
+  @media (max-width: 767px) {
+    .about-photo {
+      width: min(100%, 320px);
+      margin-inline: auto;
+    }
+
+    .fact {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-block: 14px;
+    }
+
+    .fact dt {
+      padding-top: 0;
+    }
+  }
+
+  @media (min-width: 768px) {
     .about-grid {
       grid-template-columns: repeat(12, 1fr);
-      gap: 64px;
+      gap: 40px;
       align-items: start;
     }
 
     .about-photo {
-      grid-column: span 3;
+      grid-column: span 4;
       max-width: none;
     }
 
     .about-copy {
-      grid-column: span 9;
+      grid-column: span 8;
     }
 
     .facts {
@@ -221,6 +237,20 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 0 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      gap: 64px;
+    }
+
+    .about-photo {
+      grid-column: span 3;
+    }
+
+    .about-copy {
+      grid-column: span 9;
     }
   }
 </style>
