@@ -27,10 +27,11 @@ const contrast = (a: string, b: string) => {
 
 describe('tokens de color', () => {
   it('usa la paleta «Colibrí» aprobada', () => {
-    expect(lightDark('color-canvas')).toEqual({ light: '#f6f8fc', dark: '#0f142c' });
-    expect(lightDark('color-canvas-2')).toEqual({ light: '#ffffff', dark: '#171d38' });
-    expect(lightDark('color-ink')).toEqual({ light: '#151c38', dark: '#eef0f7' });
-    expect(lightDark('color-accent')).toEqual({ light: '#00755d', dark: '#57d8b4' });
+    expect(lightDark('color-canvas')).toEqual({ light: '#f5f2ea', dark: '#0f142c' });
+    expect(lightDark('color-canvas-2')).toEqual({ light: '#fdfbf5', dark: '#171d38' });
+    expect(lightDark('color-ink')).toEqual({ light: '#1b1a1f', dark: '#eef0f7' });
+    expect(lightDark('color-action')).toEqual({ light: '#2e2f33', dark: '#57d8b4' });
+    expect(lightDark('color-accent')).toEqual({ light: '#006a52', dark: '#57d8b4' });
   });
 
   it('da a los bordes fuertes contraste de control (3:1) en ambos temas', () => {
@@ -68,17 +69,6 @@ describe('tokens de color', () => {
     expect(contrast(action.dark, onAction.dark)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(link.light, canvas.light)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(link.dark, canvas.dark)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('adapta el terminal al tema con contraste suficiente', () => {
-    const background = lightDark('terminal-bg');
-    const ink = lightDark('terminal-ink');
-    const accent = lightDark('terminal-accent');
-
-    expect(contrast(ink.light, background.light)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(ink.dark, background.dark)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(accent.light, background.light)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(accent.dark, background.dark)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('usa un verde apagado y legible para el éxito', () => {

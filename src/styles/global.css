@@ -13,33 +13,26 @@
    ink, ink-muted y accent. En claro van más oscuros porque los glifos de 8 px
    se aclaran al suavizarse sobre fondo blanco. */
 @theme {
-  --color-canvas: light-dark(#f6f8fc, #0f142c);
-  --color-canvas-2: light-dark(#ffffff, #171d38);
-  --color-ink: light-dark(#151c38, #eef0f7);
-  --color-ink-muted: light-dark(#545c78, #b0b7cb);
-  --color-line: light-dark(#dcdfe9, #2c344f);
-  --color-line-strong: light-dark(#808599, #646d8c);
-  --color-action: light-dark(#00755d, #57d8b4);
-  --color-on-action: light-dark(#ffffff, #0f142c);
-  --color-link: light-dark(#00755d, #57d8b4);
-  --color-accent: light-dark(#00755d, #57d8b4);
-  --color-focus: light-dark(#6346c7, #aaa0fb);
+  --color-canvas: light-dark(#f5f2ea, #0f142c);
+  --color-canvas-2: light-dark(#fdfbf5, #171d38);
+  --color-ink: light-dark(#1b1a1f, #eef0f7);
+  --color-ink-muted: light-dark(#5c5a55, #b0b7cb);
+  --color-line: light-dark(#ded8cc, #2c344f);
+  --color-line-strong: light-dark(#7a756b, #646d8c);
+  --color-action: light-dark(#2e2f33, #57d8b4);
+  --color-on-action: light-dark(#f5f2ea, #0f142c);
+  --color-link: light-dark(#006a52, #57d8b4);
+  --color-accent: light-dark(#006a52, #57d8b4);
+  --color-focus: light-dark(#5b39c0, #aaa0fb);
   --color-danger: light-dark(#b3261e, #f88d96);
-  --color-success: light-dark(#00755d, #57d8b4);
+  --color-success: light-dark(#006a52, #57d8b4);
   --color-art: light-dark(#3c4668, #acb6d8);
-  --color-highlight: light-dark(#dcd9fe, #3c3469);
-  --color-highlight-ink: light-dark(#151c38, #eef0f7);
+  --color-highlight: light-dark(#e3ddd0, #3c3469);
+  --color-highlight-ink: light-dark(#1b1a1f, #eef0f7);
 
   --color-iris-1: light-dark(#006e54, #57d8b4);
   --color-iris-2: light-dark(#542eb7, #aaa0fb);
-  --color-iris-3: light-dark(#aa6400, #f5c165);
-
-  --terminal-bg: light-dark(#ffffff, #171d38);
-  --terminal-ink: light-dark(#151c38, #eef0f7);
-  --terminal-ink-muted: light-dark(#545c78, #b0b7cb);
-  --terminal-line: light-dark(#dcdfe9, #2c344f);
-  --terminal-accent: light-dark(#00755d, #57d8b4);
-  --terminal-secondary: light-dark(#6346c7, #aaa0fb);
+  --color-iris-3: light-dark(#9a5b00, #f5c165);
 
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
