@@ -12,16 +12,16 @@ export const es: Dict = {
     themeToLight: 'Activar modo claro',
     themeToDark: 'Activar modo oscuro',
   },
-  nav: { projects: 'Proyectos', about: 'Sobre mí', lab: 'Laboratorio', cta: 'Hablemos' },
+  nav: { projects: 'Proyectos', about: 'Sobre mí', build: 'Qué construyo', cta: 'Hablemos' },
   hero: {
     role: 'Ingeniería de software',
     title: ['Software', 'que aguanta', 'producción.'],
     lead: 'Soy Alexander Villalva. Desarrollo aplicaciones web completas: modelo de datos, API, interfaz y despliegue.',
     ctaPrimary: 'Ver proyectos',
     ctaSecondary: 'Contacto',
-    artLabel: 'ASCII — 001',
-    artMeta: 'toro / 24 fps',
-    artAlt: 'Animación ASCII de un toroide giratorio.',
+    artLabel: 'Monograma AV',
+    artMeta: 'ascii / raymarching',
+    artAlt: 'Las iniciales AV en 3D, dibujadas con caracteres ASCII en esmeralda, violeta y oro.',
     scroll: 'Desplázate',
   },
   projects: {
@@ -58,30 +58,6 @@ export const es: Dict = {
     ],
     stack: { known: 'También he trabajado con' },
     cta: { email: 'Escríbeme', github: 'GitHub', linkedin: 'LinkedIn' },
-  },
-  lab: {
-    label: 'Laboratorio',
-    heading: 'Experimentos',
-    intro:
-      'Sistemas pequeños que construyo para entender el medio: geometría, caracteres y movimiento. Cada pieza tiene reglas propias, no es decoración.',
-    experiments: {
-      ascii: {
-        number: 'EXP-001',
-        title: 'Movimiento ASCII',
-        body: 'Un toroide 3D proyectado carácter a carácter. Cambia la densidad y el contraste para ver cómo la forma cambia de lectura.',
-        tags: ['ascii', '3d', 'canvas'],
-        density: 'Densidad',
-        contrast: 'Contraste',
-        alt: 'Animación ASCII de un toroide giratorio.',
-      },
-      optical: {
-        number: 'EXP-002',
-        title: 'Campo óptico',
-        body: 'Anillos deformados por el tiempo y el cursor. Geometría óptica sin imágenes ni dependencias.',
-        tags: ['canvas 2d', 'op art', 'pointer'],
-        alt: 'Campo óptico de anillos concéntricos deformados.',
-      },
-    },
   },
   engineering: {
     label: 'Ingeniería',

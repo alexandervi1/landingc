@@ -26,11 +26,25 @@ const contrast = (a: string, b: string) => {
 };
 
 describe('tokens de color', () => {
-  it('usa la paleta cálida aprobada', () => {
-    expect(lightDark('color-canvas')).toEqual({ light: '#f4f3ef', dark: '#111110' });
-    expect(lightDark('color-canvas-2')).toEqual({ light: '#ffffff', dark: '#1a1a18' });
-    expect(lightDark('color-ink')).toEqual({ light: '#20201e', dark: '#f0efea' });
-    expect(lightDark('color-accent')).toEqual({ light: '#7a4a38', dark: '#c9a596' });
+  it('usa la paleta «Colibrí» aprobada', () => {
+    expect(lightDark('color-canvas')).toEqual({ light: '#f6f8fc', dark: '#0f142c' });
+    expect(lightDark('color-canvas-2')).toEqual({ light: '#ffffff', dark: '#171d38' });
+    expect(lightDark('color-ink')).toEqual({ light: '#151c38', dark: '#eef0f7' });
+    expect(lightDark('color-accent')).toEqual({ light: '#00755d', dark: '#57d8b4' });
+  });
+
+  it('da a los bordes fuertes contraste de control (3:1) en ambos temas', () => {
+    const canvas = lightDark('color-canvas');
+    const strong = lightDark('color-line-strong');
+
+    expect(contrast(strong.light, canvas.light)).toBeGreaterThanOrEqual(3);
+    expect(contrast(strong.dark, canvas.dark)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('define los tres reflejos iridiscentes del arte generativo', () => {
+    for (const name of ['color-iris-1', 'color-iris-2', 'color-iris-3']) {
+      expect(() => lightDark(name)).not.toThrow();
+    }
   });
 
   it('mantiene AA en texto secundario y acento', () => {

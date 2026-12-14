@@ -85,23 +85,21 @@ describe('estado actual de los datos', () => {
 });
 
 describe('sectionNumbers', () => {
-  it('numera de 1 a 5 cuando hay proyectos visibles', () => {
+  it('numera de 1 a 4 cuando hay proyectos visibles', () => {
     expect(sectionNumbers(true)).toEqual({
       projects: 1,
-      lab: 2,
-      engineering: 3,
-      about: 4,
-      contact: 5,
-    });
-  });
-
-  it('renumera sin proyectos: laboratorio en 1 y contacto en 4', () => {
-    expect(sectionNumbers(false)).toEqual({
-      projects: 0,
-      lab: 1,
       engineering: 2,
       about: 3,
       contact: 4,
+    });
+  });
+
+  it('renumera sin proyectos: «Qué construyo» en 1 y contacto en 3', () => {
+    expect(sectionNumbers(false)).toEqual({
+      projects: 0,
+      engineering: 1,
+      about: 2,
+      contact: 3,
     });
   });
 });

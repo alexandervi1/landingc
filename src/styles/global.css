@@ -3,33 +3,43 @@
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* Tema: cada token usa `light-dark( claro, oscuro )`, que resuelve según el
+/* Tema «Colibrí»: noche andina en índigo y los tres reflejos del plumaje del
+   colibrí (esmeralda, violeta y oro). Valores derivados en OKLCH: los neutros
+   comparten tono (272°) con croma bajo, y cada acento tiene la misma
+   luminosidad percibida que sus hermanos en cada tema.
+   Cada token usa `light-dark( claro, oscuro )`, que resuelve según el
    `color-scheme` heredado. `html` sigue al sistema; `[data-theme]` fuerza la
-   elección del usuario. El terminal conserva su paleta oscura en ambos temas. */
+   elección del usuario. Los `iris-*` solo colorean el monograma; el texto usa
+   ink, ink-muted y accent. En claro van más oscuros porque los glifos de 8 px
+   se aclaran al suavizarse sobre fondo blanco. */
 @theme {
-  --color-canvas: light-dark(#f4f3ef, #111110);
-  --color-canvas-2: light-dark(#ffffff, #1a1a18);
-  --color-ink: light-dark(#20201e, #f0efea);
-  --color-ink-muted: light-dark(#6b6862, #aaa8a0);
-  --color-line: light-dark(#deddd7, #33332f);
-  --color-line-strong: light-dark(#7b7770, #6f6b64);
-  --color-action: light-dark(#20201e, #f0efea);
-  --color-on-action: light-dark(#f4f3ef, #111110);
-  --color-link: light-dark(#7a4a38, #c9a596);
-  --color-accent: light-dark(#7a4a38, #c9a596);
-  --color-focus: light-dark(#20201e, #f0efea);
-  --color-danger: light-dark(#b3261e, #ff9d9d);
-  --color-success: light-dark(#5f6b60, #899789);
-  --color-art: light-dark(#4f4840, #cbc6bd);
-  --color-highlight: light-dark(#deddd7, #3a3a34);
-  --color-highlight-ink: light-dark(#20201e, #f0efea);
+  --color-canvas: light-dark(#f6f8fc, #0f142c);
+  --color-canvas-2: light-dark(#ffffff, #171d38);
+  --color-ink: light-dark(#151c38, #eef0f7);
+  --color-ink-muted: light-dark(#545c78, #b0b7cb);
+  --color-line: light-dark(#dcdfe9, #2c344f);
+  --color-line-strong: light-dark(#808599, #646d8c);
+  --color-action: light-dark(#00755d, #57d8b4);
+  --color-on-action: light-dark(#ffffff, #0f142c);
+  --color-link: light-dark(#00755d, #57d8b4);
+  --color-accent: light-dark(#00755d, #57d8b4);
+  --color-focus: light-dark(#6346c7, #aaa0fb);
+  --color-danger: light-dark(#b3261e, #f88d96);
+  --color-success: light-dark(#00755d, #57d8b4);
+  --color-art: light-dark(#3c4668, #acb6d8);
+  --color-highlight: light-dark(#dcd9fe, #3c3469);
+  --color-highlight-ink: light-dark(#151c38, #eef0f7);
 
-  --terminal-bg: light-dark(#ffffff, #1a1a18);
-  --terminal-ink: light-dark(#20201e, #f0efea);
-  --terminal-ink-muted: light-dark(#6b6862, #aaa8a0);
-  --terminal-line: light-dark(#deddd7, #33332f);
-  --terminal-accent: light-dark(#7a4a38, #c9a596);
-  --terminal-secondary: light-dark(#5f6b60, #899789);
+  --color-iris-1: light-dark(#006e54, #57d8b4);
+  --color-iris-2: light-dark(#542eb7, #aaa0fb);
+  --color-iris-3: light-dark(#aa6400, #f5c165);
+
+  --terminal-bg: light-dark(#ffffff, #171d38);
+  --terminal-ink: light-dark(#151c38, #eef0f7);
+  --terminal-ink-muted: light-dark(#545c78, #b0b7cb);
+  --terminal-line: light-dark(#dcdfe9, #2c344f);
+  --terminal-accent: light-dark(#00755d, #57d8b4);
+  --terminal-secondary: light-dark(#6346c7, #aaa0fb);
 
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;

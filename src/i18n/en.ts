@@ -12,16 +12,16 @@ export const en: Dict = {
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',
   },
-  nav: { projects: 'Projects', about: 'About', lab: 'Lab', cta: "Let's talk" },
+  nav: { projects: 'Projects', about: 'About', build: 'What I build', cta: "Let's talk" },
   hero: {
     role: 'Software engineering',
     title: ['Software', 'that holds up', 'in production.'],
     lead: 'I am Alexander Villalva. I build complete web applications: data model, API, interface and deployment.',
     ctaPrimary: 'See projects',
     ctaSecondary: 'Contact',
-    artLabel: 'ASCII — 001',
-    artMeta: 'torus / 24 fps',
-    artAlt: 'ASCII animation of a rotating torus.',
+    artLabel: 'AV monogram',
+    artMeta: 'ascii / raymarching',
+    artAlt: 'The initials AV in 3D, drawn with ASCII characters in emerald, violet and gold.',
     scroll: 'Scroll',
   },
   projects: {
@@ -58,30 +58,6 @@ export const en: Dict = {
     ],
     stack: { known: 'Also worked with' },
     cta: { email: 'Email me', github: 'GitHub', linkedin: 'LinkedIn' },
-  },
-  lab: {
-    label: 'Creative lab',
-    heading: 'Experiments',
-    intro:
-      'Small systems I build to understand the medium: geometry, characters and motion. Each piece has its own rules; none of it is decoration.',
-    experiments: {
-      ascii: {
-        number: 'EXP-001',
-        title: 'ASCII motion',
-        body: 'A 3D torus projected character by character. Change density and contrast to see how the form changes its reading.',
-        tags: ['ascii', '3d', 'canvas'],
-        density: 'Density',
-        contrast: 'Contrast',
-        alt: 'ASCII animation of a rotating torus.',
-      },
-      optical: {
-        number: 'EXP-002',
-        title: 'Optical field',
-        body: 'Rings deformed by time and the cursor. Optical geometry with no images or dependencies.',
-        tags: ['canvas 2d', 'op art', 'pointer'],
-        alt: 'Optical field of distorted concentric rings.',
-      },
-    },
   },
   engineering: {
     label: 'Engineering',

@@ -1,6 +1,6 @@
 ---
 import type { Dict } from '../i18n/types';
-import { renderTorusFrame } from '../lib/ascii-torus';
+import { initialsFieldToText, renderInitialsField } from '../lib/ascii-initials';
 
 interface Props {
   dict: Dict;
@@ -9,7 +9,10 @@ interface Props {
 
 const { dict, showProjects } = Astro.props;
 const [line1, line2, line3] = dict.hero.title;
-const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
+// Fotograma fijo para quien no ejecuta JavaScript; con JS lo sustituye el lienzo.
+const staticFrame = initialsFieldToText(
+  renderInitialsField({ cols: 72, rows: 30, rotation: 0.35, sheen: 0 })
+);
 ---
 
 <section class="hero">
@@ -42,19 +45,20 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
       </div>
     </div>
 
-    <div class="hero-art">
-      <figure class="ascii-panel" role="img" aria-label={dict.hero.artAlt}>
-        <figcaption class="ascii-bar">
-          <span class="label">{dict.hero.artLabel}</span>
-          <span class="label">{dict.hero.artMeta}</span>
-        </figcaption>
-        <pre class="ascii" data-ascii-torus aria-hidden="true">{staticFrame}</pre>
-      </figure>
-    </div>
+    <figure class="hero-art">
+      <div class="monogram" role="img" aria-label={dict.hero.artAlt} data-monogram>
+        <pre class="monogram-text" aria-hidden="true">{staticFrame}</pre>
+        <canvas class="monogram-canvas" aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="monogram-caption">
+        <span class="label">{dict.hero.artLabel}</span>
+        <span class="label">{dict.hero.artMeta}</span>
+      </figcaption>
+    </figure>
   </div>
 
   <div class="wrap">
-    <a class="hero-scroll" href="#lab">
+    <a class="hero-scroll" href={showProjects ? '#proyectos' : '#engineering'}>
       <span class="label">{dict.hero.scroll}</span>
       <span class="hero-scroll-line" aria-hidden="true"></span>
     </a>
@@ -62,56 +66,182 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
 </section>
 
 <script>
-  import { renderTorusFrame } from '../lib/ascii-torus';
+  import {
+    INITIALS_RAMP,
+    shadeInitials,
+    traceInitials,
+    type InitialsField,
+    type InitialsGeometry,
+  } from '../lib/ascii-initials';
+  import { buildIrisGradient, onThemeChange, readCssColor, type Rgb } from '../lib/iris';
 
-  const art = document.querySelector<HTMLPreElement>('[data-ascii-torus]');
-  const hero = art?.closest<HTMLElement>('.hero');
+  const TONES = 48;
+  const ALPHAS = [0.85, 0.95, 1];
+  const FRAME_MS = 40;
+  // El trazado (lo caro) se guarda por ángulo: tras la primera oscilación ya no se recalcula.
+  const ANGLE_STEP = 0.015;
+  const CACHE_LIMIT = 220;
+  const TILT = 0.18;
+  const INTRO_SECONDS = 1.4;
 
-  if (art && hero) {
+  const box = document.querySelector<HTMLElement>('[data-monogram]');
+  const hero = box?.closest<HTMLElement>('.hero');
+  const text = box?.querySelector<HTMLPreElement>('.monogram-text');
+  const canvas = box?.querySelector<HTMLCanvasElement>('.monogram-canvas');
+  const context = canvas?.getContext('2d');
+
+  if (box && hero && text && canvas && context) {
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let cols = 56;
-    let rows = 26;
+    const cache = new Map<number, InitialsGeometry>();
+    let cols = 72;
+    let rows = 30;
+    let fontSize = 8;
+    let charWidth = 4.8;
+    let font = '';
+    let styles: string[] = [];
+    let field: InitialsField | undefined;
+    let order = new Int32Array(0);
+    let noise = new Float32Array(0);
+    const counts = new Int32Array(TONES * ALPHAS.length + 1);
     let currentX = 0;
-    let currentY = 0;
     let targetX = 0;
-    let targetY = 0;
     let inView = true;
     let running = false;
     let frameId = 0;
     let last = 0;
-    const startedAt = performance.now();
+    let startedAt = performance.now();
 
-    const draw = (rotation: number, tilt: number) => {
-      art.textContent = renderTorusFrame({ width: cols, height: rows, rotation, tilt });
+    const readColors = () => {
+      const gradient = buildIrisGradient(
+        [
+          readCssColor('--color-iris-1', [87, 216, 180]),
+          readCssColor('--color-iris-2', [170, 160, 251]),
+          readCssColor('--color-iris-3', [245, 193, 101]),
+        ],
+        TONES
+      );
+      styles = gradient.flatMap(([r, g, b]: Rgb) =>
+        ALPHAS.map((alpha) => `rgb(${r} ${g} ${b} / ${alpha})`)
+      );
     };
 
     const measure = () => {
-      const style = getComputedStyle(art);
-      const fontSize = Number.parseFloat(style.fontSize);
-      const lineHeight = Number.parseFloat(style.lineHeight) || fontSize;
-      const paddingX = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
-      const paddingY = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('2d');
-      let charWidth = fontSize * 0.6;
+      const style = getComputedStyle(text);
+      fontSize = Number.parseFloat(style.fontSize);
+      font = `700 ${fontSize}px ${style.fontFamily}`;
+      context.font = font;
+      charWidth = context.measureText('M').width || fontSize * 0.6;
 
-      if (context) {
-        context.font = `${fontSize}px ${style.fontFamily}`;
-        charWidth = context.measureText('M').width;
+      const rect = box.getBoundingClientRect();
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const nextCols = Math.max(24, Math.floor(rect.width / charWidth));
+      const nextRows = Math.max(10, Math.floor(rect.height / fontSize));
+      if (nextCols !== cols || nextRows !== rows || !noise.length) {
+        cols = nextCols;
+        rows = nextRows;
+        cache.clear();
+        field = undefined;
+        order = new Int32Array(cols * rows);
+        // Orden de aparición de cada celda en la entrada.
+        noise = Float32Array.from({ length: cols * rows }, (_, index) => {
+          const value = Math.sin(index * 12.9898) * 43758.5453;
+          return value - Math.floor(value);
+        });
+      }
+    };
+
+    const geometryAt = (rotation: number) => {
+      const key = Math.round(rotation / ANGLE_STEP);
+      let geometry = cache.get(key);
+      if (!geometry) {
+        if (cache.size >= CACHE_LIMIT) cache.clear();
+        geometry = traceInitials({
+          cols,
+          rows,
+          cellAspect: fontSize / charWidth,
+          rotation: key * ANGLE_STEP,
+          tilt: TILT,
+        });
+        cache.set(key, geometry);
+      }
+      return geometry;
+    };
+
+    const draw = (time: number, still: boolean) => {
+      const rotation = still ? 0.35 : Math.sin(time * 0.4) * 0.55 + currentX;
+      field = shadeInitials(
+        geometryAt(rotation),
+        {
+          sheen: still ? 0 : ((time * 0.5) % 7) - 3.5,
+          shift: still ? 0 : time * 0.015,
+        },
+        field
+      );
+      const { chars, tones } = field;
+
+      // Entrada: cada celda muestra ruido hasta que le llega su turno.
+      const reveal = still ? 1 : Math.min(1, time / INTRO_SECONDS);
+      if (reveal < 1) {
+        const tick = Math.floor(time * 25);
+        for (let index = 0; index < chars.length; index += 1) {
+          if (!chars[index] || noise[index] < reveal) continue;
+          chars[index] = 1 + ((index * 7 + tick * 13) % 3);
+          tones[index] = noise[index];
+        }
       }
 
-      cols = Math.max(24, Math.floor((art.clientWidth - paddingX) / charWidth));
-      rows = Math.max(10, Math.floor((art.clientHeight - paddingY) / lineHeight));
+      const ramp = INITIALS_RAMP.length;
+      const bucketOf = (index: number) => {
+        const char = chars[index];
+        if (!char) return 0;
+        const alpha = Math.min(ALPHAS.length - 1, Math.floor((char / ramp) * ALPHAS.length));
+        return 1 + Math.floor(tones[index] * TONES) * ALPHAS.length + alpha;
+      };
+
+      // Agrupa las celdas por color para cambiar fillStyle una sola vez por tono.
+      counts.fill(0);
+      for (let index = 0; index < chars.length; index += 1) counts[bucketOf(index)] += 1;
+      const starts = new Int32Array(counts.length);
+      for (let bucket = 2; bucket < counts.length; bucket += 1)
+        starts[bucket] = starts[bucket - 1] + counts[bucket - 1];
+      for (let index = 0; index < chars.length; index += 1) {
+        const bucket = bucketOf(index);
+        if (bucket) order[starts[bucket]++] = index;
+      }
+
+      const offsetX = (canvas.clientWidth - cols * charWidth) / 2;
+      const offsetY = (canvas.clientHeight - rows * fontSize) / 2;
+      context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      context.font = font;
+      context.textBaseline = 'top';
+
+      let cursor = 0;
+      for (let bucket = 1; bucket < counts.length; bucket += 1) {
+        const total = counts[bucket];
+        if (!total) continue;
+        context.fillStyle = styles[bucket - 1];
+        for (let n = 0; n < total; n += 1) {
+          const index = order[cursor++];
+          const col = index % cols;
+          const row = (index - col) / cols;
+          context.fillText(INITIALS_RAMP[chars[index]], offsetX + col * charWidth, offsetY + row * fontSize);
+        }
+      }
     };
+
+    const elapsed = () => (performance.now() - startedAt) * 0.001;
 
     const loop = (now: number) => {
       if (!running) return;
 
-      if (now - last >= 42) {
+      if (now - last >= FRAME_MS) {
         last = now;
-        currentX += (targetX - currentX) * 0.06;
-        currentY += (targetY - currentY) * 0.06;
-        draw((now - startedAt) * 0.00035 + currentX, 0.9 + currentY);
+        currentX += (targetX - currentX) * 0.08;
+        draw(elapsed(), false);
       }
 
       frameId = requestAnimationFrame(loop);
@@ -134,30 +264,34 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
       else start();
     };
 
-    measure();
-    draw(0.6, 0.9);
-    sync();
+    const redraw = () => {
+      if (!running) draw(elapsed(), reduceMotion.matches);
+    };
 
-    // El ancho del carácter cambia cuando carga JetBrains Mono: se vuelve a medir.
-    document.fonts?.ready.then(() => {
+    const init = () => {
+      readColors();
       measure();
-      if (reduceMotion.matches) draw(0.6, 0.9);
-    });
+      startedAt = performance.now();
+      draw(0, reduceMotion.matches);
+      box.classList.add('is-live');
+      sync();
 
-    addEventListener('resize', () => {
-      measure();
-      if (reduceMotion.matches) draw(0.6, 0.9);
-    });
+      new ResizeObserver(() => {
+        measure();
+        redraw();
+      }).observe(box);
+    };
+
+    // Las medidas dependen de JetBrains Mono: se espera a que cargue.
+    if (document.fonts) document.fonts.ready.then(init);
+    else init();
 
     hero.addEventListener('pointermove', (event) => {
-      const rect = art.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 1.2;
-      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.8;
+      targetX = (event.clientX / innerWidth - 0.5) * 0.9;
     });
 
     hero.addEventListener('pointerleave', () => {
       targetX = 0;
-      targetY = 0;
     });
 
     new IntersectionObserver(
@@ -168,10 +302,15 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
       { threshold: 0.05 }
     ).observe(hero);
 
+    onThemeChange(() => {
+      readColors();
+      redraw();
+    });
+
     document.addEventListener('visibilitychange', sync);
     reduceMotion.addEventListener('change', () => {
       stop();
-      if (reduceMotion.matches) draw(0.6, 0.9);
+      if (reduceMotion.matches) draw(0, true);
       else sync();
     });
   }
@@ -227,32 +366,52 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
     margin-top: 32px;
   }
 
-  .ascii-panel {
+  .hero-art {
     margin: 0;
-    border: 1px solid var(--color-line);
-    background: var(--color-canvas-2);
   }
 
-  .ascii-bar {
+  .monogram {
+    position: relative;
+    height: clamp(260px, 32vw, 440px);
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  .monogram-text {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    border-bottom: 1px solid var(--color-line);
-    padding: 10px 14px;
-  }
-
-  .ascii {
-    height: clamp(280px, 34vw, 400px);
-    margin: 0;
-    padding: 18px 14px;
-    overflow: hidden;
+    justify-content: center;
     font-family: var(--font-mono);
     font-size: 8px;
+    font-weight: 700;
     line-height: 1;
     color: var(--color-art);
     white-space: pre;
     user-select: none;
+  }
+
+  .monogram-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .monogram.is-live .monogram-text {
+    visibility: hidden;
+  }
+
+  .monogram-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
   }
 
   .hero-scroll {
@@ -293,9 +452,12 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
   }
 
   @media (max-width: 640px) {
-    .ascii {
-      font-size: 7px;
-      height: 260px;
+    .monogram {
+      height: 220px;
+    }
+
+    .monogram-text {
+      font-size: 6px;
     }
   }
 </style>

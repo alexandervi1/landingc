@@ -6,7 +6,7 @@ export type SocialId = 'github' | 'linkedin';
 export interface Dict {
   meta: { title: string; description: string };
   a11y: { skip: string; menu: string; themeToLight: string; themeToDark: string };
-  nav: { projects: string; about: string; lab: string; cta: string };
+  nav: { projects: string; about: string; build: string; cta: string };
   hero: {
     role: string;
     title: [string, string, string];
@@ -42,29 +42,6 @@ export interface Dict {
     paragraphs: string[];
     stack: { known: string };
     cta: { email: string; github: string; linkedin: string };
-  };
-  lab: {
-    label: string;
-    heading: string;
-    intro: string;
-    experiments: {
-      ascii: {
-        number: string;
-        title: string;
-        body: string;
-        tags: string[];
-        density: string;
-        contrast: string;
-        alt: string;
-      };
-      optical: {
-        number: string;
-        title: string;
-        body: string;
-        tags: string[];
-        alt: string;
-      };
-    };
   };
   engineering: {
     label: string;
