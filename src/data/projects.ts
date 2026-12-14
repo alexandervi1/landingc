@@ -99,6 +99,16 @@ export const projects: Project[] = [
     stack: ['PHP', 'Laravel', 'Blade', 'Bootstrap 5.3', 'MySQL', 'Chart.js'],
     links: {},
     placeholder: false,
+    image: {
+      es: {
+        src: '/projects/tienda-online.png',
+        alt: 'Catálogo online de productos del mar con filtros, tarjetas de productos, precios y botones para comprar.',
+      },
+      en: {
+        src: '/projects/tienda-online.png',
+        alt: 'Online seafood catalogue with filters, product cards, prices and purchase buttons.',
+      },
+    },
     published: true,
     visibleOnHome: true,
     content: {
