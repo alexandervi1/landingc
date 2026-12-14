@@ -154,4 +154,4 @@ export function isVisibleOnHome(project: Project): boolean {
 export const visibleProjects = (): Project[] => projects.filter(isVisibleOnHome);
 
 export const projectPath = (project: Project, locale: Locale): string =>
-  locale === 'es' ? `/proyectos/${project.id}` : `/en/projects/${project.id}`;
+  locale === 'es' ? `/proyectos/${project.id}/` : `/en/projects/${project.id}/`;

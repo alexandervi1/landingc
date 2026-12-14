@@ -43,7 +43,7 @@ const person = {
   email: `mailto:${profile.email}`,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: profile.city,
+    ...(profile.city ? { addressLocality: profile.city } : {}),
     addressCountry: profile.country,
   },
   sameAs: [links.github, links.linkedin].filter(Boolean),

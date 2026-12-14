@@ -6,9 +6,9 @@ export const GET: APIRoute = ({ site }) => {
 
   const pages = [
     { path: '/', es: '/', en: '/en/' },
-    { path: '/privacidad', es: '/privacidad', en: '/en/privacy' },
+    { path: '/privacidad/', es: '/privacidad/', en: '/en/privacy/' },
     { path: '/en/', es: '/', en: '/en/' },
-    { path: '/en/privacy', es: '/privacidad', en: '/en/privacy' },
+    { path: '/en/privacy/', es: '/privacidad/', en: '/en/privacy/' },
   ];
 
   for (const project of publishedProjects()) {

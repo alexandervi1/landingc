@@ -10,32 +10,55 @@ const { doc } = Astro.props;
 
 <section class="section">
   <div class="wrap legal">
-    <p class="label">{doc.version} · {doc.updated}</p>
-    <h1 class="display legal-title">{doc.title}</h1>
-    <p class="legal-intro">{doc.intro}</p>
+    <header class="legal-header">
+      <p class="label">{doc.version} · {doc.updated}</p>
+      <h1 class="display legal-title">{doc.title}</h1>
+      <p class="legal-intro">{doc.intro}</p>
+    </header>
 
-    {
-      doc.sections.map((section) => (
-        <section class="legal-block">
-          <h2 class="display legal-heading">{section.heading}</h2>
-          {section.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-          {section.list && (
-            <ul>
-              {section.list.map((item) => (
-                <li>{item}</li>
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label={doc.tocLabel}>
+        <p class="label legal-toc-title">{doc.tocLabel}</p>
+        <ol>
+          {
+            doc.sections.map((section) => (
+              <li>
+                <a href={`#${section.id}`}>{section.heading}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="legal-body">
+        {
+          doc.sections.map((section) => (
+            <section class="legal-block" id={section.id}>
+              <h2 class="display legal-heading">{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
               ))}
-            </ul>
-          )}
-        </section>
-      ))
-    }
+              {section.list && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .legal {
+    max-width: 1080px;
+  }
+
+  .legal-header {
     max-width: 720px;
   }
 
@@ -49,10 +72,61 @@ const { doc } = Astro.props;
     color: var(--color-ink-muted);
   }
 
+  .legal-layout {
+    display: grid;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .legal-toc {
+    border-top: 1px solid var(--color-line);
+    padding-top: 16px;
+  }
+
+  .legal-toc-title {
+    margin-bottom: 12px;
+  }
+
+  .legal-toc ol {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legal-toc li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  .legal-toc a {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  .legal-toc a:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-body {
+    max-width: 720px;
+  }
+
   .legal-block {
     margin-top: 40px;
     padding-top: 24px;
     border-top: 1px solid var(--color-line);
+  }
+
+  .legal-block:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .legal-heading {
@@ -73,5 +147,24 @@ const { doc } = Astro.props;
 
   .legal-block li {
     margin-top: 6px;
+  }
+
+  @media (min-width: 1024px) {
+    .legal-layout {
+      grid-template-columns: 220px minmax(0, 720px);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .legal-toc {
+      position: sticky;
+      top: 96px;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .legal-toc ol {
+      columns: 1;
+    }
   }
 </style>

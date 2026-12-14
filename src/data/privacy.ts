@@ -5,6 +5,7 @@
 import type { Locale } from '../i18n/types';
 
 export interface PrivacySection {
+  id: string;
   heading: string;
   paragraphs: string[];
   list?: string[];
@@ -14,6 +15,7 @@ export interface PrivacyDoc {
   metaTitle: string;
   metaDescription: string;
   title: string;
+  tocLabel: string;
   version: string;
   updated: string;
   intro: string;
@@ -26,19 +28,22 @@ export const privacy: Record<Locale, PrivacyDoc> = {
     metaDescription:
       'Qué datos recoge el formulario de contacto, para qué se usan, cuánto tiempo se conservan y cómo ejercer tus derechos.',
     title: 'Aviso de privacidad',
+    tocLabel: 'En esta página',
     version: 'Versión 1.2',
     updated: 'Última actualización: 13 de diciembre de 2026',
     intro:
       'Este aviso explica qué datos personales se recogen en alexandervillalva.uk, para qué se usan y cómo puedes ejercer tus derechos. Está redactado en lenguaje claro, tomando como referencia la Ley Orgánica de Protección de Datos Personales (LOPDP) de Ecuador.',
     sections: [
       {
+        id: 'responsable',
         heading: 'Quién es el responsable',
         paragraphs: [
-          'Alexander Villalva, persona natural, Riobamba, Ecuador.',
+          'Alexander Villalva, persona natural, Ecuador.',
           'Contacto: hola@alexandervillalva.uk',
         ],
       },
       {
+        id: 'datos',
         heading: 'Qué datos se recogen',
         paragraphs: ['Los que escribes en el formulario y un dato técnico asociado al envío:'],
         list: [
@@ -47,24 +52,28 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'finalidad',
         heading: 'Con qué finalidad',
         paragraphs: [
           'Leer tu mensaje y responderte, y proteger el formulario frente al spam. No se usan para publicidad, no se elaboran perfiles y no se toman decisiones automatizadas que te afecten.',
         ],
       },
       {
+        id: 'base',
         heading: 'Base de legitimación',
         paragraphs: [
           'Tu consentimiento, que otorgas al marcar la casilla de aceptación y enviar el formulario. Puedes retirarlo en cualquier momento escribiendo a hola@alexandervillalva.uk, sin que ello afecte a lo tratado antes.',
         ],
       },
       {
+        id: 'conservacion',
         heading: 'Cuánto tiempo se conservan',
         paragraphs: [
           'Los mensajes se conservan 12 meses desde su recepción y después se eliminan. Si la conversación se convierte en una relación profesional, se conservan mientras dure y durante el plazo legal aplicable.',
         ],
       },
       {
+        id: 'proveedores',
         heading: 'Quién más interviene',
         paragraphs: ['Para que el sitio funcione intervienen estos proveedores:'],
         list: [
@@ -74,24 +83,28 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'transferencia',
         heading: 'Transferencia internacional',
         paragraphs: [
           'Estos proveedores operan fuera de Ecuador, por lo que enviar el formulario implica una transferencia internacional de datos. Solo tratan los datos para prestar el servicio.',
         ],
       },
       {
+        id: 'analitica',
         heading: 'Analítica',
         paragraphs: [
           'Cloudflare Web Analytics no instala cookies ni identifica visitantes individuales. Registra de forma agregada páginas vistas, país aproximado, navegador y tiempos de carga.',
         ],
       },
       {
+        id: 'preferencias',
         heading: 'Preferencias del navegador',
         paragraphs: [
           'El tema (claro/oscuro) se guarda en tu navegador y solo tú puedes verlo. No se envía a ningún proveedor.',
         ],
       },
       {
+        id: 'derechos',
         heading: 'Tus derechos',
         paragraphs: ['Puedes ejercer los siguientes derechos sobre tus datos:'],
         list: [
@@ -105,6 +118,7 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'ejercer',
         heading: 'Cómo ejercerlos',
         paragraphs: [
           'Escribe a hola@alexandervillalva.uk indicando el derecho que deseas ejercer. Las solicitudes de acceso, rectificación, eliminación y oposición se atienden en un máximo de 15 días.',
@@ -112,16 +126,19 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'menores',
         heading: 'Menores de edad',
         paragraphs: ['El sitio no está dirigido a menores de 18 años.'],
       },
       {
+        id: 'seguridad',
         heading: 'Seguridad',
         paragraphs: [
           'El sitio se sirve por HTTPS, el formulario incluye medidas contra envíos automatizados y el acceso a los mensajes está limitado al responsable.',
         ],
       },
       {
+        id: 'cambios',
         heading: 'Cambios en este aviso',
         paragraphs: [
           'Si cambia, se actualiza la versión y la fecha. Los cambios sustanciales se anuncian en esta página.',
@@ -134,19 +151,22 @@ export const privacy: Record<Locale, PrivacyDoc> = {
     metaDescription:
       'What data the contact form collects, what it is used for, how long it is kept and how to exercise your rights.',
     title: 'Privacy notice',
+    tocLabel: 'On this page',
     version: 'Version 1.2',
     updated: 'Last updated: 13 December 2026',
     intro:
       'This notice explains what personal data is collected on alexandervillalva.uk, what it is used for and how you can exercise your rights. It is written in plain language and takes Ecuador’s Organic Law on Personal Data Protection (LOPDP) as a reference.',
     sections: [
       {
+        id: 'responsable',
         heading: 'Who is the controller',
         paragraphs: [
-          'Alexander Villalva, natural person, Riobamba, Ecuador.',
+          'Alexander Villalva, natural person, Ecuador.',
           'Contact: hola@alexandervillalva.uk',
         ],
       },
       {
+        id: 'datos',
         heading: 'What data is collected',
         paragraphs: ['What you write in the form, plus one technical detail tied to the submission:'],
         list: [
@@ -155,24 +175,28 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'finalidad',
         heading: 'What it is used for',
         paragraphs: [
           'To read your message and reply to you, and to protect the form against spam. It is not used for advertising, no profiles are built and no automated decisions affecting you are made.',
         ],
       },
       {
+        id: 'base',
         heading: 'Legal basis',
         paragraphs: [
           'Your consent, which you give by ticking the acceptance box and submitting the form. You can withdraw it at any time by writing to hola@alexandervillalva.uk, without affecting what was processed before.',
         ],
       },
       {
+        id: 'conservacion',
         heading: 'How long it is kept',
         paragraphs: [
           'Messages are kept for 12 months from receipt and then deleted. If the conversation turns into a professional relationship, they are kept for as long as it lasts and for the applicable legal period.',
         ],
       },
       {
+        id: 'proveedores',
         heading: 'Who else is involved',
         paragraphs: ['These providers are involved in running the site:'],
         list: [
@@ -182,24 +206,28 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'transferencia',
         heading: 'International transfer',
         paragraphs: [
           'These providers operate outside Ecuador, so submitting the form involves an international transfer of data. They process the data only to provide the service.',
         ],
       },
       {
+        id: 'analitica',
         heading: 'Analytics',
         paragraphs: [
           'Cloudflare Web Analytics sets no cookies and does not identify individual visitors. It records page views, approximate country, browser and load times in aggregate.',
         ],
       },
       {
+        id: 'preferencias',
         heading: 'Browser preferences',
         paragraphs: [
           'The theme (light/dark) is saved in your browser and only you can see it. It is not sent to any provider.',
         ],
       },
       {
+        id: 'derechos',
         heading: 'Your rights',
         paragraphs: ['You can exercise the following rights over your data:'],
         list: [
@@ -213,6 +241,7 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'ejercer',
         heading: 'How to exercise them',
         paragraphs: [
           'Write to hola@alexandervillalva.uk stating the right you wish to exercise. Requests for access, rectification, erasure and objection are answered within 15 days at most.',
@@ -220,16 +249,19 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        id: 'menores',
         heading: 'Minors',
         paragraphs: ['This site is not aimed at anyone under 18.'],
       },
       {
+        id: 'seguridad',
         heading: 'Security',
         paragraphs: [
           'The site is served over HTTPS, the form includes measures against automated submissions and access to the messages is limited to the controller.',
         ],
       },
       {
+        id: 'cambios',
         heading: 'Changes to this notice',
         paragraphs: [
           'If it changes, the version and date are updated. Substantial changes are announced on this page.',

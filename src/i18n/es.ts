@@ -52,7 +52,7 @@ export const es: Dict = {
     facts: [
       { label: 'Experiencia', value: 'Freelance desde 2024, en equipo con otros desarrolladores' },
       { label: 'Modalidad', value: 'Remoto · UTC-5' },
-      { label: 'Ubicación', value: 'Riobamba, Ecuador' },
+      { label: 'Ubicación', value: 'Ecuador' },
       { label: 'Idiomas', value: 'Español nativo · Inglés en preparación para B2' },
       { label: 'Disponibilidad', value: 'Abierto a proyectos freelance' },
     ],
@@ -124,7 +124,7 @@ export const es: Dict = {
   },
   footer: {
     rights: '© 2026 Alexander Villalva',
-    location: 'Riobamba, Ecuador',
+    location: 'Ecuador',
     built: 'Astro + Tailwind',
     privacy: 'Privacidad',
   },

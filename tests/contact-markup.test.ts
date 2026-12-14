@@ -55,4 +55,12 @@ describe('marcado del formulario de contacto', () => {
     expect(status).toContain('aria-live="polite"');
     expect(status).toContain('aria-atomic="true"');
   });
+
+  it('enlaza al aviso de privacidad con barra final en pestaña nueva', async () => {
+    const html = await render(es, 'es');
+    const link = /<a href="\/privacidad\/"[^>]*>/.exec(html)?.[0] ?? '';
+
+    expect(link).toContain('target="_blank"');
+    expect(link).toContain('rel="noopener noreferrer"');
+  });
 });

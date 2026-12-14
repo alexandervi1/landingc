@@ -12,24 +12,24 @@ export function alternatePath(pathname: string, target: Locale): string {
 
   if (path === '/') return toEs ? '/' : '/en/';
   if (path === '/privacidad' || path === '/en/privacy') {
-    return toEs ? '/privacidad' : '/en/privacy';
+    return toEs ? '/privacidad/' : '/en/privacy/';
   }
   if (path === '/gracias' || path === '/en/thanks') {
-    return toEs ? '/gracias' : '/en/thanks';
+    return toEs ? '/gracias/' : '/en/thanks/';
   }
   if (path === '/problema' || path === '/en/send-error') {
-    return toEs ? '/problema' : '/en/send-error';
+    return toEs ? '/problema/' : '/en/send-error/';
   }
   if (path === '/proyectos' || path === '/en/projects') {
-    return toEs ? '/proyectos' : '/en/projects';
+    return toEs ? '/proyectos/' : '/en/projects/';
   }
   if (path.startsWith('/proyectos/')) {
     const slug = path.slice('/proyectos/'.length);
-    return toEs ? path : `/en/projects/${slug}`;
+    return toEs ? `${path}/` : `/en/projects/${slug}/`;
   }
   if (path.startsWith('/en/projects/')) {
     const slug = path.slice('/en/projects/'.length);
-    return toEs ? `/proyectos/${slug}` : path;
+    return toEs ? `/proyectos/${slug}/` : path;
   }
 
   return localePath(target);

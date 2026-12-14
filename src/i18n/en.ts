@@ -52,7 +52,7 @@ export const en: Dict = {
     facts: [
       { label: 'Experience', value: 'Freelance since 2024, working alongside other developers' },
       { label: 'Work mode', value: 'Remote · UTC-5' },
-      { label: 'Location', value: 'Riobamba, Ecuador' },
+      { label: 'Location', value: 'Ecuador' },
       { label: 'Languages', value: 'Spanish native · English preparing for B2' },
       { label: 'Availability', value: 'Open to freelance projects' },
     ],
@@ -124,7 +124,7 @@ export const en: Dict = {
   },
   footer: {
     rights: '© 2026 Alexander Villalva',
-    location: 'Riobamba, Ecuador',
+    location: 'Ecuador',
     built: 'Astro + Tailwind',
     privacy: 'Privacy',
   },

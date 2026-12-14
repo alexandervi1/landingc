@@ -4,8 +4,8 @@ export const site = {
   name: 'Alexander Villalva',
   role: 'Ingeniero de Software',
   email: 'hola@alexandervillalva.uk',
-  location: 'Riobamba, Ecuador',
-  city: 'Riobamba',
+  location: 'Ecuador',
+  city: '',
   country: 'EC',
 };
 
