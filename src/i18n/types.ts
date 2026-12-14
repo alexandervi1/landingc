@@ -1,6 +1,6 @@
 export const locales = ['es', 'en'] as const;
 export type Locale = (typeof locales)[number];
-export type ProjectId = 'yuyay' | 'mariscos' | 'unity';
+export type ProjectId = 'yuyay' | 'tienda-online' | 'unity';
 export type SocialId = 'github' | 'linkedin';
 
 export interface Dict {

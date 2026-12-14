@@ -94,62 +94,43 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'mariscos',
-    year: '2025',
-    stack: ['PHP', 'MySQL'],
+    id: 'tienda-online',
+    year: '2025 aprox.',
+    stack: ['PHP', 'Laravel', 'Blade', 'Bootstrap 5.3', 'MySQL', 'Chart.js'],
     links: {},
-    placeholder: true,
-    image: {
-      es: {
-        src: '[REEMPLAZAR: ruta de la imagen del proyecto 2]',
-        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 2]',
-      },
-      en: {
-        src: '[REPLACE: path to project 2 image]',
-        alt: '[REPLACE: description of project 2 image]',
-      },
-    },
-    published: false,
+    placeholder: false,
+    published: true,
     visibleOnHome: true,
-    preview: {
-      es: {
-        title: '[REEMPLAZAR: nombre del proyecto 2]',
-        problem: '[REEMPLAZAR: frase del problema que resuelve]',
-        stack: '[REEMPLAZAR: stack tecnológico]',
-        demo: '[REEMPLAZAR: enlace a la demo]',
-        repo: '[REEMPLAZAR: enlace al repositorio]',
-      },
-      en: {
-        title: '[REPLACE: project 2 name]',
-        problem: '[REPLACE: one sentence describing the problem]',
-        stack: '[REPLACE: technology stack]',
-        demo: '[REPLACE: demo link]',
-        repo: '[REPLACE: repository link]',
-      },
-    },
     content: {
       es: {
-        title: 'Tienda en línea y panel de administración para un comercio de mariscos',
+        title: 'E-commerce para negocios locales',
         summary:
-          'Proyecto de la materia Ingeniería de Software: tienda de venta y panel administrativo para un comercio local.',
+          'Plataforma de comercio electrónico con catálogo, carrito y pedidos; el panel de administración reúne productos, categorías, inventario, clientes y reportes.',
         context:
-          'El comercio necesitaba un canal de venta en línea y una forma centralizada de administrar productos, ventas y usuarios.',
-        role: 'Proyecto en equipo con otro desarrollador. Diseñamos la base de datos entre ambos, trabajamos en módulos separados y depuramos en conjunto. Implementado en PHP puro con MySQL: tienda para el cliente y panel con gestión de ventas, usuarios y catálogo.',
-        decision: PENDING,
-        result: 'Un sistema funcional con los dos frentes: compra para el cliente y operación para el administrador.',
-        precision: PENDING,
-        note: 'Proyecto académico en equipo. Nombre del comercio omitido.',
+          'Reunir en una sola aplicación una tienda online y un panel para gestionar catálogo, inventario, pedidos y clientes de un negocio local.',
+        role:
+          'Trabajo en equipo de dos personas. Migré la aplicación original en PHP puro a Laravel y Blade y pulí sus funcionalidades hasta dejarla operativa.',
+        decision:
+          'La versión final usa Laravel y vistas Blade, con Bootstrap para la interfaz y MySQL como base de datos principal.',
+        result:
+          'Producto funcional desarrollado en equipo; no llegó a utilizarse comercialmente.',
+        precision:
+          'No se reportan ventas ni resultados de uso: el producto no entró en operación comercial.',
       },
       en: {
-        title: 'Online store and admin panel for a seafood business',
-        summary: 'Software Engineering course project: storefront and admin panel for a local business.',
+        title: 'E-commerce for local businesses',
+        summary:
+          'E-commerce platform with a catalogue, cart and orders; the admin panel brings together products, categories, inventory, customers and reports.',
         context:
-          'The business needed an online sales channel and a centralised way to manage products, sales and users.',
-        role: 'Team project with another developer. We designed the database together, worked on separate modules and debugged as a pair. Implemented in plain PHP with MySQL: storefront for the customer and a panel for sales, users and catalogue management.',
-        decision: PENDING,
-        result: 'A working system with both sides: purchase for the customer and operations for the administrator.',
-        precision: PENDING,
-        note: 'Academic team project. Business name omitted.',
+          'Bring an online store and an admin panel for managing a local business’s catalogue, inventory, orders and customers into one application.',
+        role:
+          'Two-person team project. I migrated the original plain-PHP application to Laravel and Blade, then refined its features until it was functional.',
+        decision:
+          'The final version uses Laravel and Blade views, with Bootstrap for the interface and MySQL as its primary database.',
+        result:
+          'A functional product developed by a team; it was not ultimately used commercially.',
+        precision:
+          'No sales or usage results are reported because the product did not enter commercial operation.',
       },
     },
   },

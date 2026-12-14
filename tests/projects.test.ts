@@ -78,9 +78,9 @@ describe('isVisibleOnHome', () => {
 });
 
 describe('estado actual de los datos', () => {
-  it('publica y muestra Yuyay, y mantiene fuera los placeholders', () => {
-    expect(publishedProjects().map((project) => project.id)).toEqual(['yuyay']);
-    expect(visibleProjects().map((project) => project.id)).toEqual(['yuyay']);
+  it('publica los dos casos completos y mantiene fuera los placeholders', () => {
+    expect(publishedProjects().map((project) => project.id)).toEqual(['yuyay', 'tienda-online']);
+    expect(visibleProjects().map((project) => project.id)).toEqual(['yuyay', 'tienda-online']);
   });
 });
 
