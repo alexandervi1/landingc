@@ -69,6 +69,9 @@ const home = locale === 'es' ? '/' : '/en/';
   }
 
   .case-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     text-decoration: none;
     color: var(--color-ink-muted);
   }
@@ -133,7 +136,10 @@ const home = locale === 'es' ? '/' : '/en/';
 
   .case-links a {
     display: block;
-    margin-top: 8px;
+    min-height: 44px;
+    margin-top: 4px;
+    padding-block: 10px;
+    overflow-wrap: anywhere;
     color: var(--color-link);
     text-decoration: none;
   }

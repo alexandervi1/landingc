@@ -113,6 +113,14 @@ const { doc } = Astro.props;
     text-underline-offset: 3px;
   }
 
+  @media (max-width: 767px) {
+    .legal-toc a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   .legal-body {
     max-width: 720px;
   }

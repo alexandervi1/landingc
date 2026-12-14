@@ -144,6 +144,13 @@ const isImagePlaceholder = image?.src.startsWith('[REEMPLAZAR:') || image?.src.s
     color: var(--color-ink-muted);
   }
 
+  .preview-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
   .card-summary {
     color: var(--color-ink-muted);
     font-size: 15px;
@@ -193,6 +200,9 @@ const isImagePlaceholder = image?.src.startsWith('[REEMPLAZAR:') || image?.src.s
   }
 
   .card-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-top: auto;
     font-family: var(--font-mono);
     font-size: 11px;
