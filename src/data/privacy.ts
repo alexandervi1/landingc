@@ -26,8 +26,8 @@ export const privacy: Record<Locale, PrivacyDoc> = {
     metaDescription:
       'Qué datos recoge el formulario de contacto, para qué se usan, cuánto tiempo se conservan y cómo ejercer tus derechos.',
     title: 'Aviso de privacidad',
-    version: 'Versión 1.1',
-    updated: 'Última actualización: 11 de noviembre de 2026',
+    version: 'Versión 1.2',
+    updated: 'Última actualización: 13 de diciembre de 2026',
     intro:
       'Este aviso explica qué datos personales se recogen en alexandervillalva.uk, para qué se usan y cómo puedes ejercer tus derechos. Está redactado en lenguaje claro, tomando como referencia la Ley Orgánica de Protección de Datos Personales (LOPDP) de Ecuador.',
     sections: [
@@ -86,6 +86,12 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         ],
       },
       {
+        heading: 'Preferencias del navegador',
+        paragraphs: [
+          'El tema (claro/oscuro) se guarda en tu navegador y solo tú puedes verlo. No se envía a ningún proveedor.',
+        ],
+      },
+      {
         heading: 'Tus derechos',
         paragraphs: ['Puedes ejercer los siguientes derechos sobre tus datos:'],
         list: [
@@ -128,8 +134,8 @@ export const privacy: Record<Locale, PrivacyDoc> = {
     metaDescription:
       'What data the contact form collects, what it is used for, how long it is kept and how to exercise your rights.',
     title: 'Privacy notice',
-    version: 'Version 1.1',
-    updated: 'Last updated: 11 November 2026',
+    version: 'Version 1.2',
+    updated: 'Last updated: 13 December 2026',
     intro:
       'This notice explains what personal data is collected on alexandervillalva.uk, what it is used for and how you can exercise your rights. It is written in plain language and takes Ecuador’s Organic Law on Personal Data Protection (LOPDP) as a reference.',
     sections: [
@@ -185,6 +191,12 @@ export const privacy: Record<Locale, PrivacyDoc> = {
         heading: 'Analytics',
         paragraphs: [
           'Cloudflare Web Analytics sets no cookies and does not identify individual visitors. It records page views, approximate country, browser and load times in aggregate.',
+        ],
+      },
+      {
+        heading: 'Browser preferences',
+        paragraphs: [
+          'The theme (light/dark) is saved in your browser and only you can see it. It is not sent to any provider.',
         ],
       },
       {

@@ -104,7 +104,7 @@ export const en: Dict = {
         'You have sent several messages in a row. Wait a minute and try again; your text is still here.',
       errorNetwork:
         'Could not reach the server. Check your connection and try again; your text is still here.',
-      noscript: 'The form needs JavaScript. Email me at hola@alexandervillalva.uk.',
+      noscript: 'The form needs JavaScript. Email me at',
       consent: {
         lead: 'I accept the',
         link: 'privacy notice',

@@ -1,6 +1,6 @@
 ---
 import type { Dict, Locale } from '../i18n/types';
-import { localePath } from '../i18n/utils';
+import { alternatePath, localePath } from '../i18n/utils';
 import { visibleProjects } from '../data/projects';
 
 interface Props {
@@ -16,6 +16,9 @@ const hasProjects = visibleProjects().length > 0;
 // se renderiza en /privacidad y /en/privacy, donde esas secciones no existen.
 const home = localePath(locale);
 const anchor = (id: string) => `${home}#${id}`;
+// El selector de idioma conserva la página actual (privacidad, proyectos).
+const alternateEs = alternatePath(Astro.url.pathname, 'es');
+const alternateEn = alternatePath(Astro.url.pathname, 'en');
 ---
 
 <header class="nav" data-nav>
@@ -37,7 +40,7 @@ const anchor = (id: string) => `${home}#${id}`;
       <div class="lang" role="group" aria-label={langLabel}>
         <a
           class="label lang-link"
-          href="/"
+          href={alternateEs}
           lang="es"
           hreflang="es"
           aria-current={locale === 'es' ? 'page' : undefined}>ES</a
@@ -45,7 +48,7 @@ const anchor = (id: string) => `${home}#${id}`;
         <span class="lang-sep" aria-hidden="true">/</span>
         <a
           class="label lang-link"
-          href="/en/"
+          href={alternateEn}
           lang="en"
           hreflang="en"
           aria-current={locale === 'en' ? 'page' : undefined}>EN</a
@@ -174,6 +177,14 @@ const anchor = (id: string) => `${home}#${id}`;
   .lang-link {
     text-decoration: none;
     color: var(--color-ink-muted);
+  }
+
+  .lang-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .nav-links a:hover,

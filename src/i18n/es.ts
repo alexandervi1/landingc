@@ -104,7 +104,7 @@ export const es: Dict = {
         'Has enviado varios mensajes seguidos. Espera un minuto y vuelve a intentarlo; lo escrito sigue aquí.',
       errorNetwork:
         'No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo; lo escrito sigue aquí.',
-      noscript: 'El formulario necesita JavaScript activo. Escríbeme a hola@alexandervillalva.uk.',
+      noscript: 'El formulario necesita JavaScript activo. Escríbeme a',
       consent: {
         lead: 'Acepto el',
         link: 'aviso de privacidad',

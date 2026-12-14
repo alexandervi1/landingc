@@ -112,7 +112,7 @@ export async function handleContact(request: Request, env: Env, ctx: Ctx): Promi
   });
 
   if (!sent.ok) {
-    console.warn('contact: Resend respondió', sent.status, await sent.text());
+    console.warn('contact: Resend status', sent.status);
     return isFormPost ? done() : json({ error: 'send_failed' }, 502);
   }
 

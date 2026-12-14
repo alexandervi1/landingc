@@ -5,6 +5,30 @@ import { en } from './en';
 export const dicts = { es, en } as const;
 export const localePath = (locale: Locale): string => (locale === 'es' ? '/' : '/en/');
 
+/** Ruta equivalente en el otro idioma para el pathname actual. */
+export function alternatePath(pathname: string, target: Locale): string {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const toEs = target === 'es';
+
+  if (path === '/') return toEs ? '/' : '/en/';
+  if (path === '/privacidad' || path === '/en/privacy') {
+    return toEs ? '/privacidad' : '/en/privacy';
+  }
+  if (path === '/proyectos' || path === '/en/projects') {
+    return toEs ? '/proyectos' : '/en/projects';
+  }
+  if (path.startsWith('/proyectos/')) {
+    const slug = path.slice('/proyectos/'.length);
+    return toEs ? path : `/en/projects/${slug}`;
+  }
+  if (path.startsWith('/en/projects/')) {
+    const slug = path.slice('/en/projects/'.length);
+    return toEs ? `/proyectos/${slug}` : path;
+  }
+
+  return localePath(target);
+}
+
 /** Numera las secciones según cuáles se rendericen. 0 significa que no se muestra. */
 export function sectionNumbers(hasProjects: boolean): {
   projects: number;
