@@ -9,6 +9,7 @@ export interface Dict {
   nav: { projects: string; about: string; build: string; cta: string };
   hero: {
     role: string;
+    identity: string;
     title: [string, string, string];
     lead: string;
     ctaPrimary: string;

@@ -23,6 +23,7 @@ const staticFrame = initialsFieldToText(
         <span class="line">{line2}</span>{' '}
         <span class="line accent">{line3}</span>
       </h1>
+      <p class="hero-identity">{dict.hero.identity}</p>
       <p class="hero-role label">{dict.hero.role}</p>
       <p class="hero-lead">{dict.hero.lead}</p>
       <div class="hero-ctas">
@@ -343,7 +344,15 @@ const staticFrame = initialsFieldToText(
 
   .hero-role {
     display: block;
-    margin-top: 24px;
+    margin-top: 16px;
+  }
+
+  .hero-identity {
+    margin-top: 20px;
+    color: var(--color-ink);
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   .hero-lead {
@@ -423,13 +432,13 @@ const staticFrame = initialsFieldToText(
     }
 
     .monogram {
-      height: clamp(300px, 40vw, 440px);
+      height: clamp(360px, 42vw, 500px);
     }
   }
 
   @media (max-width: 640px) {
     .monogram {
-      height: 220px;
+      height: 176px;
     }
 
     .monogram-text {

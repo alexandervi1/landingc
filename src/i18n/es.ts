@@ -15,6 +15,7 @@ export const es: Dict = {
   nav: { projects: 'Proyectos', about: 'Sobre mí', build: 'Qué construyo', cta: 'Hablemos' },
   hero: {
     role: 'Ingeniería de software',
+    identity: 'Alexander Villalva · Ingeniero full stack · Ecuador',
     title: ['Software', 'que aguanta', 'producción.'],
     lead: 'Soy Alexander Villalva. Desarrollo aplicaciones web completas: modelo de datos, API, interfaz y despliegue.',
     ctaPrimary: 'Ver proyectos',

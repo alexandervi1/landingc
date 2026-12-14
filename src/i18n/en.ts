@@ -15,6 +15,7 @@ export const en: Dict = {
   nav: { projects: 'Projects', about: 'About', build: 'What I build', cta: "Let's talk" },
   hero: {
     role: 'Software engineering',
+    identity: 'Alexander Villalva · Full stack engineer · Ecuador',
     title: ['Software', 'that holds up', 'in production.'],
     lead: 'I am Alexander Villalva. I build complete web applications: data model, API, interface and deployment.',
     ctaPrimary: 'See projects',
