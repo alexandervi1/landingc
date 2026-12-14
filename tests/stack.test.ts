@@ -13,10 +13,10 @@ const daily = stack.filter((item) => item.tier === 'daily').map((item) => item.n
 const known = stack.filter((item) => item.tier === 'known').map((item) => item.name);
 
 describe('chips del stack', () => {
-  it('muestra el nombre de cada tecnología daily como texto visible', async () => {
+  it('no repite las tecnologías daily, que ya muestra «Qué construyo»', async () => {
     const html = await render();
     for (const name of daily) {
-      expect(html).toContain(`>${name}</li>`);
+      expect(html).not.toContain(`>${name}</li>`);
     }
   });
 
@@ -39,9 +39,9 @@ describe('chips del stack', () => {
     expect(markup).not.toContain('tabindex');
   });
 
-  it('separa los dos niveles en listas distintas', async () => {
+  it('publica solo la lista known', async () => {
     const html = await render();
-    expect(html).toContain('class="chips chips-daily"');
+    expect(html).not.toContain('chips-daily');
     expect(html).toContain('class="chips chips-known"');
   });
 });

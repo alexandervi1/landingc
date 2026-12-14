@@ -40,7 +40,7 @@ export interface Dict {
     photoAlt: string;
     facts: { label: string; value: string }[];
     paragraphs: string[];
-    stack: { daily: string; known: string };
+    stack: { known: string };
     cta: { email: string; github: string; linkedin: string };
   };
   lab: {

@@ -56,7 +56,7 @@ export const en: Dict = {
       'Software engineer. I cover the full lifecycle — problem definition, data model, API, interface and deployment — and deliver systems someone else can operate and maintain.',
       'I work with explicit decisions and agreed scope.',
     ],
-    stack: { daily: 'Daily use', known: 'Familiar with' },
+    stack: { known: 'Also worked with' },
     cta: { email: 'Email me', github: 'GitHub', linkedin: 'LinkedIn' },
   },
   lab: {

@@ -16,6 +16,8 @@ export const links: Record<SocialId, string> = {
 };
 
 // EDITAR: 'daily' = uso a diario, 'known' = conozco.
+// En la home solo se publica 'known' («También he trabajado con»); las de uso
+// diario se muestran por especialidad en «Qué construyo» (src/i18n, engineering).
 export type StackTier = 'daily' | 'known';
 
 export const stack: { name: string; tier: StackTier }[] = [

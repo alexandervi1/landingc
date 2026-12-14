@@ -138,6 +138,12 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
     draw(0.6, 0.9);
     sync();
 
+    // El ancho del carácter cambia cuando carga JetBrains Mono: se vuelve a medir.
+    document.fonts?.ready.then(() => {
+      measure();
+      if (reduceMotion.matches) draw(0.6, 0.9);
+    });
+
     addEventListener('resize', () => {
       measure();
       if (reduceMotion.matches) draw(0.6, 0.9);
@@ -182,6 +188,12 @@ const staticFrame = renderTorusFrame({ width: 56, height: 26, rotation: 0.6 });
     display: grid;
     gap: 48px;
     align-items: center;
+  }
+
+  /* Sin esto, el texto ASCII (white-space: pre) ensancha la columna en móvil. */
+  .hero-copy,
+  .hero-art {
+    min-width: 0;
   }
 
   .hero-title {

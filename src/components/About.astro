@@ -8,7 +8,8 @@ interface Props {
 }
 
 const { dict, number } = Astro.props;
-const daily = stack.filter((item) => item.tier === 'daily').map((item) => item.name);
+// Las herramientas de uso diario ya aparecen en «Qué construyo» (Engineering);
+// aquí solo se listan las que no se repiten allí.
 const known = stack.filter((item) => item.tier === 'known').map((item) => item.name);
 ---
 
@@ -58,19 +59,6 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
     </div>
 
     <div class="stack">
-      <div class="group">
-        <p class="label group-label">
-          <span class="group-dot group-dot-accent" aria-hidden="true"></span>
-          {dict.about.stack.daily}
-        </p>
-        <ul class="chips chips-daily">
-          {
-            daily.map((name) => (
-              <li class="chip chip-daily">{name}</li>
-            ))
-          }
-        </ul>
-      </div>
       <div class="group">
         <p class="label group-label">
           <span class="group-dot" aria-hidden="true"></span>
@@ -192,19 +180,6 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
     color: var(--color-ink);
   }
 
-  .chip-daily {
-    border-color: var(--color-ink);
-    padding-left: 12px;
-  }
-
-  .chip-daily::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-right: 8px;
-    background: var(--color-accent);
-  }
-
   .chip-known {
     padding: 5px 10px;
     border-color: var(--color-line);
@@ -219,10 +194,6 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
     margin-right: 8px;
     vertical-align: middle;
     background: var(--color-line-strong);
-  }
-
-  .group-dot-accent {
-    background: var(--color-accent);
   }
 
   @media (min-width: 1024px) {

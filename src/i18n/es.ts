@@ -56,7 +56,7 @@ export const es: Dict = {
       'Ingeniero de software. Cubro el ciclo completo —definición del problema, modelo de datos, API, interfaz y despliegue— y entrego sistemas que otra persona puede operar y mantener.',
       'Trabajo con decisiones explícitas y alcance acordado.',
     ],
-    stack: { daily: 'Uso a diario', known: 'Conozco' },
+    stack: { known: 'También he trabajado con' },
     cta: { email: 'Escríbeme', github: 'GitHub', linkedin: 'LinkedIn' },
   },
   lab: {
@@ -67,7 +67,7 @@ export const es: Dict = {
     experiments: {
       ascii: {
         number: 'EXP-001',
-        title: 'ASCII motion',
+        title: 'Movimiento ASCII',
         body: 'Un toroide 3D proyectado carácter a carácter. Cambia la densidad y el contraste para ver cómo la forma cambia de lectura.',
         tags: ['ascii', '3d', 'canvas'],
         density: 'Densidad',
@@ -76,7 +76,7 @@ export const es: Dict = {
       },
       optical: {
         number: 'EXP-002',
-        title: 'Optical field',
+        title: 'Campo óptico',
         body: 'Anillos deformados por el tiempo y el cursor. Geometría óptica sin imágenes ni dependencias.',
         tags: ['canvas 2d', 'op art', 'pointer'],
         alt: 'Campo óptico de anillos concéntricos deformados.',
@@ -84,7 +84,7 @@ export const es: Dict = {
     },
   },
   engineering: {
-    label: 'Engineering',
+    label: 'Ingeniería',
     heading: 'Qué construyo',
     intro:
       'Especialidades y las herramientas con las que las llevo a cabo, sin catálogos de logos.',
@@ -95,7 +95,7 @@ export const es: Dict = {
         stack: 'TypeScript · Node · SQL · React · Astro',
       },
       {
-        title: 'Frontend engineering',
+        title: 'Ingeniería frontend',
         body: 'Interfaces accesibles y rápidas, con sistemas de estilos consistentes y foco en el detalle de interacción.',
         stack: 'Astro · React · Tailwind · HTML/CSS',
       },
@@ -115,7 +115,7 @@ export const es: Dict = {
         stack: 'Python · RAG · LLM locales',
       },
       {
-        title: 'Creative coding',
+        title: 'Programación creativa',
         body: 'Sistemas generativos y arte procedural que uso para probar ideas de interfaz fuera de la plantilla.',
         stack: 'Canvas · ASCII',
       },
