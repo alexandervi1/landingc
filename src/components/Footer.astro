@@ -8,16 +8,23 @@ interface Props {
 
 const { dict, locale } = Astro.props;
 const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
+const year = new Date().getFullYear();
 ---
 
 <footer class="hairline">
   <div class="wrap footer-inner">
-    <span class="label">{dict.footer.rights}</span>
+    <span class="label">© <span data-year>{year}</span> {dict.footer.rights}</span>
     <span class="label">{dict.footer.location}</span>
     <a class="label footer-link" href={privacyHref}>{dict.footer.privacy}</a>
-    <span class="label">{dict.footer.built}</span>
   </div>
 </footer>
+
+<script>
+  const year = new Date().getFullYear();
+  document.querySelectorAll<HTMLElement>('[data-year]').forEach((el) => {
+    el.textContent = String(year);
+  });
+</script>
 
 <style>
   .footer-inner {

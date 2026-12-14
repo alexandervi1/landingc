@@ -73,5 +73,5 @@ export interface Dict {
     };
     socials: { id: SocialId; label: string }[];
   };
-  footer: { rights: string; location: string; built: string; privacy: string };
+  footer: { rights: string; location: string; privacy: string };
 }

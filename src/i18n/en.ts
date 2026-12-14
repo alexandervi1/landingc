@@ -123,9 +123,8 @@ export const en: Dict = {
     ],
   },
   footer: {
-    rights: '© 2026 Alexander Villalva',
+    rights: 'Alexander Villalva',
     location: 'Ecuador',
-    built: 'Astro + Tailwind',
     privacy: 'Privacy',
   },
 };
