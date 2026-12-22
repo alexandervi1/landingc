@@ -19,7 +19,7 @@ const numbers = sectionNumbers(visibleProjects(import.meta.env.DEV).length > 0);
   <main id="main">
     <Hero dict={en} showProjects={numbers.projects > 0} />
     {numbers.projects > 0 && <Projects dict={en} locale="en" number={numbers.projects} />}
-    <Engineering dict={en} number={numbers.engineering} />
+    <Engineering dict={en} number={numbers.engineering} locale="en" />
     <About dict={en} number={numbers.about} />
     <Contact dict={en} locale="en" number={numbers.contact} />
   </main>

@@ -48,7 +48,13 @@ export interface Dict {
     label: string;
     heading: string;
     intro: string;
-    groups: { title: string; body: string; stack: string }[];
+    /** `proof` enlaza un caso publicado (`project`) o una dirección externa (`href`). */
+    groups: {
+      title: string;
+      body: string;
+      proof: { label: string; project?: string; href?: string };
+      stack: string[];
+    }[];
   };
   // Notas: cuando existan artículos propios, añadir aquí un bloque `notes`
   // y una sección <Notes /> entre Projects y Contact en ambas páginas.

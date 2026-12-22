@@ -15,7 +15,7 @@ export const links: Record<SocialId, string> = {
   linkedin: 'https://www.linkedin.com/in/alexander-villalva-655a18424/',
 };
 
-// EDITAR: 'daily' = uso a diario, 'known' = conozco.
+// EDITAR: 'daily' = herramientas principales, 'known' = conozco.
 // En la home solo se publica 'known' («También he trabajado con»); las de uso
 // diario se muestran por especialidad en «Qué construyo» (src/i18n, engineering).
 export type StackTier = 'daily' | 'known';
@@ -36,8 +36,8 @@ export const stack: { name: string; tier: StackTier }[] = [
   { name: 'Git', tier: 'daily' },
   { name: 'CI/CD', tier: 'daily' },
   { name: 'IA aplicada: RAG y LLM locales', tier: 'daily' },
-  { name: 'PHP', tier: 'known' },
-  { name: 'Laravel', tier: 'known' },
+  { name: 'PHP', tier: 'daily' },
+  { name: 'Laravel', tier: 'daily' },
   { name: 'C#', tier: 'known' },
   { name: 'MariaDB', tier: 'known' },
   { name: 'Blender', tier: 'known' },
