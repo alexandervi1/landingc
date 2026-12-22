@@ -135,6 +135,74 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'entretela',
+    year: '2026',
+    stack: ['PHP', 'Laravel 12', 'Blade', 'Bootstrap 5.3', 'MySQL', 'Docker', 'PHPUnit', 'PHPStan'],
+    // Sin demo hasta que la web de Entretela tenga completos sus textos pendientes.
+    links: {},
+    placeholder: false,
+    image: {
+      es: {
+        src: '/projects/entretela.png',
+        alt: 'Catálogo de Entretela sobre fondo negro, con filtros por público y prenda y fotos de abrigo, chaleco, chaqueta y falda.',
+      },
+      en: {
+        src: '/projects/entretela.png',
+        alt: 'Entretela catalogue on a black background, with filters by audience and garment and photos of a coat, waistcoat, jacket and skirt.',
+      },
+    },
+    gallery: [
+      {
+        src: '/projects/entretela-ficha',
+        mobile: { src: '/projects/entretela-ficha-movil.webp', width: 800, height: 795 },
+        width: 1600,
+        height: 872,
+        text: {
+          es: {
+            alt: 'Ficha de un terno de 3 piezas con precio de hechura, tipo de prenda, público y plazo de confección de 15 días hábiles.',
+            caption: 'Ficha de prenda: la hechura y la tela se cobran por separado. Catálogo de ejemplo.',
+          },
+          en: {
+            alt: 'Product page in Spanish for a three-piece suit with its tailoring price, garment type, audience and a 15 working day lead time.',
+            caption: 'Garment page: tailoring and fabric are priced separately. Sample catalogue.',
+          },
+        },
+      },
+    ],
+    published: true,
+    visibleOnHome: true,
+    content: {
+      es: {
+        title: 'Entretela',
+        tagline:
+          'Tienda para una sastrería a medida: el cliente elige prenda y tela, guarda sus medidas y reserva cita; el taller gestiona pedidos, agenda y confección.',
+        summary:
+          'Aplicación web para una sastrería a medida, con tienda pública y panel de administración. Cubre el recorrido completo: catálogo, telas, perfiles de medidas para caballero, dama y niño, citas en el taller o a domicilio, pedidos y orden de trabajo.',
+        context:
+          'Una prenda a medida no encaja en una tienda online corriente: no hay tallas ni stock, el precio depende de la tela y la entrega depende de cuánto trabajo tenga el taller.',
+        role: 'Proyecto personal. Me ocupé de todo: modelo de datos, lógica de pedidos y citas, interfaz, pruebas y despliegue.',
+        decision:
+          'Cada pedido guarda una copia de las medidas, no una referencia al perfil: si el cliente las edita después, la prenda en confección no cambia. La fecha de entrega se calcula en días hábiles y suma semanas según la cola y la capacidad del taller.',
+        result: 'Aplicación desplegada en línea con Docker, con catálogo de ejemplo y pruebas automatizadas de pedidos, citas y precios.',
+        precision: 'Proyecto personal con datos de ejemplo: no se reportan ventas ni clientes.',
+      },
+      en: {
+        title: 'Entretela',
+        tagline:
+          'A store for a bespoke tailor: customers choose garment and fabric, save their measurements and book a fitting; the workshop manages orders, schedule and production.',
+        summary:
+          'Web application for a bespoke tailor, with a public store and an admin panel. It covers the whole journey: catalogue, fabrics, measurement profiles for men, women and children, appointments at the workshop or at home, orders and work sheets.',
+        context:
+          'Bespoke clothing does not fit a regular online store: there are no sizes or stock, the price depends on the fabric, and delivery depends on how busy the workshop is.',
+        role: 'Personal project. I handled everything: data model, order and appointment logic, interface, tests and deployment.',
+        decision:
+          'Each order stores a copy of the measurements rather than a reference to the profile: if the customer edits them later, the garment in production does not change. The delivery date is calculated in working days and adds weeks based on the queue and the workshop’s capacity.',
+        result: 'Application deployed online with Docker, with a sample catalogue and automated tests for orders, appointments and pricing.',
+        precision: 'Personal project with sample data: no sales or customers are reported.',
+      },
+    },
+  },
+  {
     id: 'tienda-online',
     year: '2025 aprox.',
     stack: ['PHP', 'Laravel', 'Blade', 'Bootstrap 5.3', 'MySQL', 'Chart.js'],

@@ -12,6 +12,8 @@ interface Props {
 const { dict, locale, number } = Astro.props;
 // Los ejemplos ayudan a revisar el diseño local, pero nunca entran al build estático.
 const visible = visibleProjects(import.meta.env.DEV);
+// Con uno o dos proyectos cada tarjeta ocupa todo el ancho; con más, van en rejilla.
+const wide = visible.length <= 2;
 ---
 
 <section id="proyectos" class="section">
@@ -20,14 +22,14 @@ const visible = visibleProjects(import.meta.env.DEV);
     <h2 class="display section-title">{dict.projects.heading}</h2>
     <p class="section-intro">{dict.projects.intro}</p>
 
-    <div class:list={['grid', { 'grid-single': visible.length === 1, 'grid-pair': visible.length === 2 }]}>
+    <div class:list={['grid', { 'grid-wide': wide }]}>
       {
         visible.map((project, index) => (
           <ProjectCard
             index={index}
             project={project}
             locale={locale}
-            wide={visible.length === 1}
+            wide={wide}
             linkLabel={dict.projects.link}
             labels={dict.projects.labels}
             href={isPublished(project) ? projectPath(project, locale) : ''}
@@ -58,10 +60,6 @@ const visible = visibleProjects(import.meta.env.DEV);
     margin-top: 48px;
   }
 
-  .grid-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   @media (max-width: 900px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -75,13 +73,12 @@ const visible = visibleProjects(import.meta.env.DEV);
     }
   }
 
-  .grid-single {
+  .grid-wide {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Con un solo proyecto la tarjeta ocupa todo el ancho: imagen a un lado, texto al otro. */
   @media (min-width: 900px) {
-    .grid-single :global(.card) {
+    .grid-wide :global(.card) {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: center;
