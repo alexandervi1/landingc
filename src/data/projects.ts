@@ -138,8 +138,10 @@ export const projects: Project[] = [
     id: 'entretela',
     year: '2026',
     stack: ['PHP', 'Laravel 12', 'Blade', 'Bootstrap 5.3', 'MySQL', 'Docker', 'PHPUnit', 'PHPStan'],
-    // Sin demo hasta que la web de Entretela tenga completos sus textos pendientes.
-    links: {},
+    links: {
+      demo: 'https://entretela.alexandervillalva.uk/',
+      repo: 'https://github.com/alexandervi1/SastreriaLaravel',
+    },
     placeholder: false,
     image: {
       es: {

@@ -82,6 +82,10 @@ describe('estado actual de los datos', () => {
     expect(publishedProjects().map((project) => project.id)).toEqual(['yuyay', 'entretela']);
     expect(visibleProjects().map((project) => project.id)).toEqual(['yuyay', 'entretela']);
   });
+
+  it('todos los casos publicados enlazan una demo por HTTPS', () => {
+    for (const project of publishedProjects()) expect(project.links.demo).toMatch(/^https:\/\//);
+  });
 });
 
 describe('sectionNumbers', () => {
