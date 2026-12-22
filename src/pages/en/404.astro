@@ -1,0 +1,18 @@
+---
+import StatusPage from '../../components/StatusPage.astro';
+import { en } from '../../i18n/en';
+---
+
+<StatusPage
+  locale="en"
+  dict={en}
+  title="Page not found — Alexander Villalva"
+  description="The page you are looking for does not exist or has moved."
+  heading="This page does not exist"
+  message="The link may be mistyped, or the page may have moved. You can reach the projects and contact details from the home page."
+  backHref="/en/"
+  backLabel="Go to the home page"
+  email={en.contact.emailCta}
+  alternateEs="/"
+  alternateEn="/en/"
+/>
