@@ -5,6 +5,8 @@ export const PENDING = '[COMPLETAR]';
 
 export interface ProjectContent {
   title: string;
+  /** Una frase para la tarjeta de la home y la descripción de la página. */
+  tagline?: string;
   summary: string;
   context: string;
   role: string;
@@ -22,6 +24,8 @@ export interface Project {
   /** Ejemplo editable: se muestra en desarrollo y se excluye del build de producción. */
   placeholder?: boolean;
   image?: Record<Locale, { src: string; alt: string }>;
+  /** Capturas del caso. Cada una tiene versiones -800.webp y -1600.webp en public. */
+  gallery?: { src: string; mobile?: { src: string; width: number; height: number }; width: number; height: number; text: Record<Locale, { alt: string; caption: string }> }[];
   preview?: Record<Locale, {
     title: string;
     problem: string;
@@ -62,11 +66,46 @@ export const projects: Project[] = [
         alt: 'Conceptual illustration of Yuyay: a phone showing the Pinch activity, with the tagline "Movement, made visible."',
       },
     },
+    gallery: [
+      {
+        src: '/projects/yuyay-actividades',
+        width: 1600,
+        height: 427,
+        text: {
+          es: {
+            alt: 'Ilustraciones de Cóndor, un relieve andino con tres mesetas de colores, y de Semáforo, una marca verde junto a una mano roja.',
+            caption: 'Cóndor (memoria visual) y Semáforo (atención y reacción), las dos actividades que desarrollé.',
+          },
+          en: {
+            alt: 'Illustrations of Condor, an Andean landscape with three coloured plateaus, and Traffic Light, a green tick next to a red hand.',
+            caption: 'Condor (visual memory) and Traffic Light (attention and reaction), the two activities I developed.',
+          },
+        },
+      },
+      {
+        src: '/projects/yuyay-informe',
+        mobile: { src: '/projects/yuyay-informe-movil.webp', width: 800, height: 817 },
+        width: 1600,
+        height: 1127,
+        text: {
+          es: {
+            alt: 'Informe de sesión de ejemplo: Pinza aparece completada con sus mediciones y unidades; Sonrisa aparece como No evaluable porque no se detectó un rostro.',
+            caption: 'Informe de ejemplo con datos de prueba. Si la captura no sirve, el resultado es «No evaluable», nunca un cero.',
+          },
+          en: {
+            alt: 'Sample session report in Spanish: Pinch is completed with its measurements and units; Smile is marked Not evaluable because no face was detected.',
+            caption: 'Sample report with test data. When a capture is not good enough, the result is “Not evaluable”, never a zero.',
+          },
+        },
+      },
+    ],
     published: true,
     visibleOnHome: true,
     content: {
       es: {
         title: 'Yuyay',
+        tagline:
+          'Cinco actividades guiadas para registrar motricidad, estabilidad, expresión y atención desde el móvil, sin cuenta y con todo procesado en el dispositivo.',
         summary:
           'Prototipo de investigación experimental con cinco actividades guiadas (Pinza, Bandeja, Sonrisa, Cóndor y Semáforo). Cada resultado muestra sus unidades y la calidad de la captura; lo que no se pudo medir bien aparece como "No evaluable" en vez de un número inventado. No es una prueba clínica ni una herramienta de diagnóstico.',
         context:
@@ -80,6 +119,8 @@ export const projects: Project[] = [
       },
       en: {
         title: 'Yuyay',
+        tagline:
+          'Five guided activities to record motor control, stability, expression and attention from a phone, with no account and all processing on the device.',
         summary:
           'An experimental research prototype with five guided activities (Pinch, Tray, Smile, Condor and Traffic light). Each result shows its units and capture quality; anything that could not be measured well is marked "Not evaluable" instead of a made-up number. It is not a clinical test or a diagnostic tool.',
         context:
@@ -109,8 +150,8 @@ export const projects: Project[] = [
         alt: 'Online seafood catalogue with filters, product cards, prices and purchase buttons.',
       },
     },
-    published: true,
-    visibleOnHome: true,
+    published: false,
+    visibleOnHome: false,
     content: {
       es: {
         title: 'E-commerce para negocios locales',
@@ -161,7 +202,7 @@ export const projects: Project[] = [
       },
     },
     published: false,
-    visibleOnHome: true,
+    visibleOnHome: false,
     preview: {
       es: {
         title: '[REEMPLAZAR: nombre del proyecto 3]',

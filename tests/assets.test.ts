@@ -10,6 +10,10 @@ describe('imágenes de proyectos', () => {
           expect(existsSync(`public${file}`), file).toBe(true);
         }
       }
+      for (const shot of project.gallery ?? []) {
+        if (shot.mobile) expect(existsSync(`public${shot.mobile.src}`), shot.mobile.src).toBe(true);
+        for (const w of [800, 1600]) expect(existsSync(`public${shot.src}-${w}.webp`), shot.src).toBe(true);
+      }
     }
   });
 });

@@ -18,6 +18,7 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 <section id="contacto" class="section hairline">
   <div class="wrap">
     <div class="contact-block">
+      <div class="contact-info">
       <p class="label">{String(number).padStart(2, '0')} — {dict.contact.label}</p>
       <h2 class="display contact-title">{dict.contact.heading}</h2>
       <p class="contact-lead">{dict.contact.lead}</p>
@@ -44,6 +45,8 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
           </div>
         )
       }
+
+      </div>
 
       <form
         class="contact-form"
@@ -313,8 +316,22 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 </script>
 
 <style>
-  .contact-block {
-    max-width: 720px;
+  .contact-info {
+    min-width: 0;
+  }
+
+  @media (min-width: 900px) {
+    .contact-block {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 64px;
+    }
+
+    .contact-block .contact-form {
+      margin-top: 0;
+      max-width: none;
+    }
   }
 
   .contact-title {

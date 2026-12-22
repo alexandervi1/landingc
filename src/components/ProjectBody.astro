@@ -22,6 +22,15 @@ const home = locale === 'es' ? '/' : '/en/';
     <h1 class="display case-title">{content.title}</h1>
     <p class="case-summary">{content.summary}</p>
 
+    {
+      (project.links.demo || project.links.repo) && (
+        <div class="case-links">
+          {project.links.demo && <a class="btn btn-primary" href={project.links.demo}>{labels.demo}</a>}
+          {project.links.repo && <a class="btn btn-ghost" href={project.links.repo}>{labels.repo}</a>}
+        </div>
+      )
+    }
+
     <ul class="case-stack">
       {project.stack.map((item) => <li class="chip">{item}</li>)}
     </ul>
@@ -50,13 +59,31 @@ const home = locale === 'es' ? '/' : '/en/';
     </dl>
 
     {
-      (project.links.demo || project.links.repo) && (
-        <div class="case-links">
-          <p class="label">{labels.links}</p>
-          {project.links.demo && <a href={project.links.demo}>{project.links.demo}</a>}
-          {project.links.repo && <a href={project.links.repo}>{project.links.repo}</a>}
-        </div>
-      )
+      project.gallery?.map((shot) => (
+        <figure class="case-shot">
+          <picture>
+            {shot.mobile && (
+              <source
+                media="(max-width: 640px)"
+                srcset={shot.mobile.src}
+                width={shot.mobile.width}
+                height={shot.mobile.height}
+              />
+            )}
+          <img
+            src={`${shot.src}-1600.webp`}
+            srcset={`${shot.src}-800.webp 800w, ${shot.src}-1600.webp 1600w`}
+            sizes="(max-width: 960px) calc(100vw - 40px), 880px"
+            width={shot.width}
+            height={shot.height}
+            alt={shot.text[locale].alt}
+            loading="lazy"
+            decoding="async"
+          />
+          </picture>
+          <figcaption>{shot.text[locale].caption}</figcaption>
+        </figure>
+      ))
     }
 
     {content.note && <p class="case-note">{content.note}</p>}
@@ -65,7 +92,7 @@ const home = locale === 'es' ? '/' : '/en/';
 
 <style>
   .case {
-    max-width: 760px;
+    max-width: 960px;
   }
 
   .case-back {
@@ -91,6 +118,7 @@ const home = locale === 'es' ? '/' : '/en/';
 
   .case-summary {
     margin-top: 20px;
+    max-width: 68ch;
     color: var(--color-ink-muted);
   }
 
@@ -124,28 +152,33 @@ const home = locale === 'es' ? '/' : '/en/';
   }
 
   .case-fields dd {
+    max-width: 68ch;
     margin: 8px 0 0;
     color: var(--color-ink-muted);
   }
 
   .case-links {
-    margin-top: 32px;
-    padding-top: 16px;
-    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
   }
 
-  .case-links a {
+  .case-shot {
+    margin: 48px 0 0;
+  }
+
+  .case-shot img {
     display: block;
-    min-height: 44px;
-    margin-top: 4px;
-    padding-block: 10px;
-    overflow-wrap: anywhere;
-    color: var(--color-link);
-    text-decoration: none;
+    width: 100%;
+    height: auto;
   }
 
-  .case-links a:hover {
-    color: var(--color-ink);
+  .case-shot figcaption {
+    margin-top: 12px;
+    max-width: 68ch;
+    font-size: 14px;
+    color: var(--color-ink-muted);
   }
 
   .case-note {

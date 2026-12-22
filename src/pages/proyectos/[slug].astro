@@ -38,7 +38,8 @@ const jsonLd = {
 <Base
   locale="es"
   title={`${content.title} — ${site.name}`}
-  description={content.summary}
+  description={content.tagline ?? content.summary}
+  shareImage={project.image?.es}
   skipLabel={es.a11y.skip}
   alternateEs={projectPath(project, 'es')}
   alternateEn={projectPath(project, 'en')}

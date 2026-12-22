@@ -4,6 +4,7 @@ import type { Project } from '../data/projects';
 
 interface Props {
   index: number;
+  wide?: boolean;
   project: Project;
   locale: Locale;
   linkLabel: string;
@@ -11,7 +12,7 @@ interface Props {
   labels: Dict['projects']['labels'];
 }
 
-const { index, project, locale, linkLabel, href, labels } = Astro.props;
+const { index, wide = false, project, locale, linkLabel, href, labels } = Astro.props;
 const content = project.content[locale];
 const preview = project.preview?.[locale];
 const image = project.image?.[locale];
@@ -20,70 +21,52 @@ const isImagePlaceholder = image?.src.startsWith('[REEMPLAZAR:') || image?.src.s
 const webpSrcset = image
   ? [640, 1200].map((width) => `${image.src.replace(/\.png$/, `-${width}.webp`)} ${width}w`).join(', ')
   : '';
+const sizes = wide
+  ? '(max-width: 899px) calc(100vw - 90px), 610px'
+  : '(max-width: 640px) calc(100vw - 90px), (max-width: 1040px) 42vw, 530px';
 ---
 
 <article class="card" data-reveal style={`--i:${index}`}>
-  <div class="card-top">
-    <span class="label">{String(index + 1).padStart(2, '0')}</span>
-    <span class="label">{project.year || '—'}</span>
-  </div>
   {image && (isImagePlaceholder ? (
-    <div class="card-image" role="img" aria-label={image.alt}>
+    <div class="card-image card-image-empty" role="img" aria-label={image.alt}>
       <span class="label">{image.alt}</span>
     </div>
   ) : (
     <picture class="card-picture">
-      <source
-        srcset={webpSrcset}
-        sizes="(max-width: 640px) calc(100vw - 122px), (max-width: 1040px) 42vw, 396px"
-        type="image/webp"
-      />
+      <source srcset={webpSrcset} sizes={sizes} type="image/webp" />
       <img class="card-image" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
     </picture>
   ))}
-  {project.placeholder && preview ? (
-    <>
-      <h3 class="display card-title">{preview.title}</h3>
-      <p class="card-summary">{preview.problem}</p>
-      <p class="label preview-stack">{preview.stack}</p>
-      <div class="preview-links">
-        <p><span class="label">{labels?.demo ?? 'Demo'}</span><span>{preview.demo}</span></p>
-        <p><span class="label">{labels?.repo ?? 'Repository'}</span><span>{preview.repo}</span></p>
-      </div>
-    </>
-  ) : (
-    <>
-      <h3 class="display card-title">{content.title}</h3>
-      <p class="card-summary">{content.summary}</p>
-      <dl class="card-details">
-        <div class="card-detail">
-          <dt class="label">{labels?.context ?? 'Contexto'}</dt>
-          <dd>{content.context}</dd>
+  <div class="card-body">
+    <p class="label">{project.year || '—'}</p>
+    {project.placeholder && preview ? (
+      <>
+        <h3 class="display card-title">{preview.title}</h3>
+        <p class="card-summary">{preview.problem}</p>
+        <p class="label preview-stack">{preview.stack}</p>
+      </>
+    ) : (
+      <>
+        <h3 class="display card-title">{content.title}</h3>
+        <p class="card-summary">{content.tagline ?? content.summary}</p>
+        <dl class="card-details">
+          <div class="card-detail">
+            <dt class="label">{labels.role}</dt>
+            <dd>{content.role}</dd>
+          </div>
+          <div class="card-detail">
+            <dt class="label">{labels.result}</dt>
+            <dd>{content.result}</dd>
+          </div>
+        </dl>
+        <div class="card-actions">
+          {href && <a class="btn btn-primary" href={href}>{linkLabel}</a>}
+          {project.links.demo && <a class="btn btn-ghost" href={project.links.demo}>{labels.demo}</a>}
+          {project.links.repo && <a class="btn btn-ghost" href={project.links.repo}>{labels.repo}</a>}
         </div>
-        <div class="card-detail">
-          <dt class="label">{labels?.role ?? 'Rol'}</dt>
-          <dd>{content.role}</dd>
-        </div>
-        <div class="card-detail">
-          <dt class="label">{labels?.result ?? 'Resultado'}</dt>
-          <dd>{content.result}</dd>
-        </div>
-      </dl>
-      <ul class="card-stack">
-        {project.stack.map((s) => <li class="chip">{s}</li>)}
-      </ul>
-      {(project.links.demo || project.links.repo) && (
-        <div class="preview-links">
-          {project.links.demo && <p><span class="label">{labels?.demo ?? 'Demo'}</span><a href={project.links.demo}>{project.links.demo}</a></p>}
-          {project.links.repo && <p><span class="label">{labels?.repo ?? 'Repository'}</span><a href={project.links.repo}>{project.links.repo}</a></p>}
-        </div>
-      )}
-      {content.note && <p class="card-note">{content.note}</p>}
-      <a class="card-link" href={href} hidden={href === ''}>
-        {linkLabel} <span aria-hidden="true">→</span>
-      </a>
-    </>
-  )}
+      </>
+    )}
+  </div>
 </article>
 
 <style>
@@ -105,74 +88,49 @@ const webpSrcset = image
     transform: translateY(-2px);
   }
 
-  .card-top {
+  .card-body {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
   }
 
   .card-title {
-    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    font-size: clamp(2rem, 3.4vw, 3rem);
     overflow-wrap: anywhere;
   }
 
   .card-picture {
     display: block;
+    min-width: 0;
   }
 
   .card-image {
-    display: grid;
-    aspect-ratio: 16 / 9;
-    min-width: 0;
+    display: block;
+    aspect-ratio: 1200 / 630;
     width: 100%;
-    max-width: 100%;
     object-fit: cover;
+    background: var(--color-canvas);
+  }
+
+  .card-image-empty {
+    display: grid;
     place-items: center;
     padding: 16px;
     border: 1px dashed var(--color-line-strong);
-    background: var(--color-canvas);
     text-align: center;
   }
 
-  .card-image .label {
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-
+  .card-image-empty .label,
   .preview-stack {
-    overflow-wrap: anywhere;
     line-height: 1.6;
-  }
-
-  .preview-links {
-    display: grid;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .preview-links p {
-    display: grid;
-    gap: 4px;
-    margin: 0;
-    overflow-wrap: anywhere;
-    font-size: 13px;
-    color: var(--color-ink-muted);
-  }
-
-  .preview-links a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 0;
-    min-height: 44px;
-    max-width: 100%;
     overflow-wrap: anywhere;
   }
 
   .card-summary {
-    color: var(--color-ink-muted);
-    font-size: 15px;
+    font-size: 17px;
+    color: var(--color-ink);
   }
 
   .card-details {
@@ -182,56 +140,21 @@ const webpSrcset = image
   }
 
   .card-detail dt {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .card-detail dd {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--color-ink-muted);
   }
 
-  .card-note {
-    padding-top: 12px;
-    border-top: 1px solid var(--color-line);
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--color-ink-muted);
-  }
-
-  .card-stack {
+  .card-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: 1px solid var(--color-line);
-    padding: 4px 8px;
-  }
-
-  .card-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+    gap: 12px;
     margin-top: auto;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-link);
-    text-decoration: none;
-  }
-
-  .card-link:hover {
-    color: var(--color-ink);
+    padding-top: 8px;
   }
 </style>

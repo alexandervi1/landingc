@@ -39,8 +39,6 @@ export const stack: { name: string; tier: StackTier }[] = [
   { name: 'PHP', tier: 'known' },
   { name: 'Laravel', tier: 'known' },
   { name: 'C#', tier: 'known' },
-  { name: 'MySQL', tier: 'known' },
   { name: 'MariaDB', tier: 'known' },
-  { name: 'SQLite', tier: 'known' },
   { name: 'Blender', tier: 'known' },
 ];

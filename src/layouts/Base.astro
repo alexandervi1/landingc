@@ -12,6 +12,8 @@ interface Props {
   alternateEn?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
+  /** Imagen de 1200 × 630 para compartir; por defecto, la general del sitio. */
+  shareImage?: { src: string; alt: string };
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   alternateEn = '/en/',
   jsonLd,
   noindex = false,
+  shareImage,
 } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://alexandervillalva.uk');
 const canonical = new URL(Astro.url.pathname, siteUrl);
@@ -30,16 +33,16 @@ const alternateEsUrl = new URL(alternateEs, siteUrl);
 const alternateEnUrl = new URL(alternateEn, siteUrl);
 const ogLocale = locale === 'es' ? 'es_EC' : 'en_US';
 const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_EC';
-const ogImage = new URL('/og-image.png', siteUrl);
+const ogImage = new URL(shareImage?.src ?? '/og-image.png', siteUrl);
 const jobTitle = locale === 'es' ? profile.role : 'Software Engineer';
-const ogImageAlt = `${profile.name} — ${jobTitle}`;
+const ogImageAlt = shareImage?.alt ?? `${profile.name} — ${jobTitle}`;
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   jobTitle,
-  url: canonical.href,
+  url: new URL('/', siteUrl).href,
   email: `mailto:${profile.email}`,
   address: {
     '@type': 'PostalAddress',

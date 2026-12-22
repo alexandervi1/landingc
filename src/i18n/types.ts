@@ -8,7 +8,6 @@ export interface Dict {
   a11y: { skip: string; menu: string; themeToLight: string; themeToDark: string };
   nav: { projects: string; about: string; build: string; cta: string };
   hero: {
-    role: string;
     identity: string;
     title: [string, string, string];
     lead: string;

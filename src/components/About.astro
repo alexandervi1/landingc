@@ -17,7 +17,11 @@ const known = stack.filter((item) => item.tier === 'known').map((item) => item.n
   <div class="wrap about-grid">
     <figure class="about-photo">
       <picture>
-        <source srcset="/foto-560.webp" type="image/webp" />
+        <source
+          srcset="/foto-560.webp 560w, /foto-1080.webp 1080w"
+          sizes="(max-width: 767px) 125vw, 571px"
+          type="image/webp"
+        />
         <img
           src="/foto.jpg"
           alt={dict.about.photoAlt}
