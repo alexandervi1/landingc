@@ -50,14 +50,13 @@ export const es: Dict = {
       { label: 'Experiencia', value: 'Freelance desde 2024, en equipo con otros desarrolladores' },
       { label: 'Modalidad', value: 'Remoto · UTC-5' },
       { label: 'Ubicación', value: 'Ecuador' },
-      { label: 'Idiomas', value: 'Español nativo · Inglés técnico, B1 en camino a B2' },
+      { label: 'Idiomas', value: 'Español nativo · Inglés B1' },
       { label: 'Disponibilidad', value: 'Abierto a proyectos freelance' },
     ],
     paragraphs: [
-      'Ingeniero de software. Cubro el ciclo completo —definición del problema, modelo de datos, API, interfaz y despliegue— y entrego sistemas que otra persona puede operar y mantener.',
-      'Trabajo con decisiones explícitas y alcance acordado.',
+      'Soy Alexander, ingeniero de software en Ecuador. Diseño, programo y pongo en línea aplicaciones web completas.',
+      'Antes de empezar acordamos qué se va a hacer, y al terminar recibes un sistema que otra persona puede mantener.',
     ],
-    stack: { known: 'También he trabajado con' },
     cta: { email: 'Hablemos', github: 'GitHub', linkedin: 'LinkedIn' },
   },
   engineering: {

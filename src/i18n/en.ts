@@ -50,14 +50,13 @@ export const en: Dict = {
       { label: 'Experience', value: 'Freelance since 2024, working alongside other developers' },
       { label: 'Work mode', value: 'Remote · UTC-5' },
       { label: 'Location', value: 'Ecuador' },
-      { label: 'Languages', value: 'Native Spanish · Technical English, B1 working toward B2' },
+      { label: 'Languages', value: 'Native Spanish · B1 English' },
       { label: 'Availability', value: 'Open to freelance projects' },
     ],
     paragraphs: [
-      'Software engineer. I cover the full lifecycle — problem definition, data model, API, interface and deployment — and deliver systems someone else can operate and maintain.',
-      'I work with explicit decisions and agreed scope.',
+      'I’m Alexander, a software engineer in Ecuador. I design, build and launch complete web applications.',
+      'Before starting we agree on what will be done, and at the end you get a system someone else can maintain.',
     ],
-    stack: { known: 'Also worked with' },
     cta: { email: "Let's talk", github: 'GitHub', linkedin: 'LinkedIn' },
   },
   engineering: {
