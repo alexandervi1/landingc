@@ -47,4 +47,18 @@ const year = new Date().getFullYear();
   .footer-link:hover {
     color: var(--color-ink);
   }
+
+  @media (max-width: 767px) {
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 16px;
+      padding-block: 16px 24px;
+    }
+
+    .footer-inner > :first-child {
+      grid-column: 1 / -1;
+      padding-block: 16px 4px;
+    }
+  }
 </style>

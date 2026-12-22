@@ -49,7 +49,7 @@ const groups = dict.engineering.groups.map((group) => {
 <style>
   .engineering-title {
     margin-top: 16px;
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2.75rem, 5vw, 4rem);
   }
 
   .engineering-intro {
@@ -132,6 +132,25 @@ const groups = dict.engineering.groups.map((group) => {
       flex-direction: column;
       gap: 2px;
       padding-top: 2px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .groups {
+      margin-top: 32px;
+    }
+
+    .group {
+      gap: 8px;
+      padding-block: 24px;
+    }
+
+    .group-title {
+      font-size: 1.5rem;
+    }
+
+    .group-proof {
+      padding-block: 10px;
     }
   }
 </style>

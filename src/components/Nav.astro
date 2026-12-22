@@ -397,4 +397,37 @@ const alternateEn = alternatePath(Astro.url.pathname, 'en');
       gap: 24px;
     }
   }
+
+  @media (max-width: 767px) {
+    .nav-links {
+      padding-bottom: 24px;
+    }
+
+    .nav-links > a:not(.btn) {
+      min-height: 60px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--color-ink);
+    }
+
+    .nav-links > a:first-child {
+      border-top: 0;
+    }
+
+    .nav-cta-mobile {
+      align-self: stretch;
+      height: 52px;
+      margin-top: 12px;
+      border-color: var(--color-action);
+      background: var(--color-action);
+    }
+
+    .nav-links .nav-cta-mobile,
+    .nav-links .nav-cta-mobile:hover {
+      color: var(--color-on-action);
+    }
+  }
 </style>

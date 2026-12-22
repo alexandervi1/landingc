@@ -336,7 +336,7 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
 
   .contact-title {
     margin-top: 16px;
-    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-size: clamp(2.75rem, 5vw, 4rem);
   }
 
   .contact-lead {
@@ -510,11 +510,15 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
       min-height: 44px;
     }
 
+    /* Amplía la zona táctil del enlace sin separar las líneas del texto. */
     .consent-label a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      vertical-align: middle;
+      position: relative;
+    }
+
+    .consent-label a::after {
+      content: '';
+      position: absolute;
+      inset: -12px -4px;
     }
   }
 
@@ -557,10 +561,52 @@ const privacyHref = locale === 'es' ? '/privacidad/' : '/en/privacy/';
     grid-column: 1 / -1;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 767px) {
+    .email-actions {
+      margin-top: 24px;
+    }
+
+    .email {
+      font-size: clamp(1.625rem, 8.4vw, 2.25rem);
+    }
+
+    .copy-button {
+      width: 100%;
+    }
+
+    .copy-feedback {
+      min-height: 0;
+    }
+
+    .copy-feedback:empty {
+      display: none;
+    }
+
+    .socials {
+      margin-top: 12px;
+    }
+
+    .contact-form {
+      margin-top: 32px;
+    }
+
     .contact-form button {
       justify-content: center;
       width: 100%;
+      height: 52px;
+    }
+
+    .field-consent {
+      gap: 14px;
+    }
+
+    .field-consent input {
+      width: 24px;
+      height: 24px;
+    }
+
+    .consent-label {
+      font-size: 14px;
     }
   }
 </style>

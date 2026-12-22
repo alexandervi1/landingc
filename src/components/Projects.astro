@@ -43,7 +43,7 @@ const wide = visible.length <= 2;
 <style>
   .section-title {
     margin-top: 16px;
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2.75rem, 5vw, 4rem);
   }
 
   .section-intro {
@@ -84,6 +84,13 @@ const wide = visible.length <= 2;
       align-items: center;
       gap: 40px;
       padding: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .grid {
+      margin-top: 32px;
+      gap: 24px;
     }
   }
 </style>

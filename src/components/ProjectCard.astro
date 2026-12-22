@@ -22,8 +22,8 @@ const webpSrcset = image
   ? [640, 1200].map((width) => `${image.src.replace(/\.png$/, `-${width}.webp`)} ${width}w`).join(', ')
   : '';
 const sizes = wide
-  ? '(max-width: 899px) calc(100vw - 90px), 610px'
-  : '(max-width: 640px) calc(100vw - 90px), (max-width: 1040px) 42vw, 530px';
+  ? '(max-width: 767px) calc(100vw - 42px), (max-width: 899px) calc(100vw - 90px), 610px'
+  : '(max-width: 640px) calc(100vw - 42px), (max-width: 1040px) 42vw, 530px';
 ---
 
 <article class="card" data-reveal style={`--i:${index}`}>
@@ -156,5 +156,29 @@ const sizes = wide
     gap: 12px;
     margin-top: auto;
     padding-top: 8px;
+  }
+
+  @media (max-width: 767px) {
+    .card {
+      gap: 0;
+      padding: 0;
+    }
+
+    .card-body {
+      padding: 24px 20px 20px;
+    }
+
+    .card-title {
+      font-size: 2.5rem;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 130px;
+      padding-inline: 12px;
+    }
+
+    .card-actions .btn-primary {
+      flex-basis: 100%;
+    }
   }
 </style>

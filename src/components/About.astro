@@ -94,7 +94,7 @@ const { dict, number } = Astro.props;
 
   .about-title {
     margin-top: 16px;
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2.75rem, 5vw, 4rem);
   }
 
   .facts {
@@ -189,6 +189,16 @@ const { dict, number } = Astro.props;
   @media (min-width: 1024px) {
     .about-grid {
       gap: 64px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-cta .btn {
+      flex: 1 1 120px;
+    }
+
+    .about-cta .btn-primary {
+      flex-basis: 100%;
     }
   }
 </style>

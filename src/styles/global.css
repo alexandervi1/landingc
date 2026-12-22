@@ -143,6 +143,21 @@
       border-color 0.18s ease;
   }
 
+  /* En el móvil el texto pequeño crece y los botones se pulsan mejor con el pulgar. */
+  @media (max-width: 767px) {
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .btn {
+      justify-content: center;
+      height: 48px;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+  }
+
   .btn-primary {
     background: var(--color-action);
     color: var(--color-on-action);

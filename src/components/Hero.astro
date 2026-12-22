@@ -9,6 +9,8 @@ interface Props {
 
 const { dict, showProjects } = Astro.props;
 const [line1, line2, line3] = dict.hero.title;
+// Cada dato va en su propio tramo para que no se parta entre líneas en el móvil.
+const identity = dict.hero.identity.split(' · ');
 // Fotograma fijo para quien no ejecuta JavaScript; con JS lo sustituye el lienzo.
 const staticFrame = initialsFieldToText(
   renderInitialsField({ cols: 72, rows: 30, rotation: 0.35, sheen: 0 })
@@ -23,7 +25,11 @@ const staticFrame = initialsFieldToText(
         <span class="line">{line2}</span>{' '}
         <span class="line accent">{line3}</span>
       </h1>
-      <p class="hero-identity">{dict.hero.identity}</p>
+      <p class="hero-identity">
+        {identity.map((part, index) => (
+          <Fragment><span class="identity-part">{part}{index < identity.length - 1 && ' ·'}</span>{' '}</Fragment>
+        ))}
+      </p>
       <p class="hero-lead">{dict.hero.lead}</p>
       <div class="hero-ctas">
         {
@@ -349,6 +355,10 @@ const staticFrame = initialsFieldToText(
     line-height: 1.4;
   }
 
+  .identity-part {
+    white-space: nowrap;
+  }
+
   .hero-lead {
     margin-top: 16px;
     max-width: 46ch;
@@ -437,6 +447,42 @@ const staticFrame = initialsFieldToText(
 
     .monogram-text {
       font-size: 6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding-block: 28px 32px;
+    }
+
+    .hero-grid {
+      gap: 32px;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 16.5vw, 6rem);
+    }
+
+    .hero-identity {
+      margin-top: 24px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      text-wrap: pretty;
+    }
+
+    .hero-ctas {
+      margin-top: 28px;
+    }
+
+    .hero-ctas .btn {
+      flex: 1 1 140px;
+    }
+
+    .monogram-caption {
+      display: none;
     }
   }
 </style>
