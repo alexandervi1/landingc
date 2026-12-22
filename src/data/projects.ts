@@ -114,7 +114,7 @@ export const projects: Project[] = [
         decision:
           'Todo se procesa en el dispositivo y se guarda en el navegador (IndexedDB): no hay cuenta ni se suben audio o video.',
         result:
-          'Primer lugar en el PIC 2026 (PoliByte Innovation Challenge), categoría Neurociencias, equipo Los JackersMainsters, ESPOCH.',
+          'Primer lugar en Neurociencias en el PIC 2026 (PoliByte Innovation Challenge), concurso del club PoliByte, de la carrera de Software de la ESPOCH. Equipo Los JackersMainsters.',
         precision: 'Prototipo experimental, no clínico.',
       },
       en: {
@@ -129,7 +129,7 @@ export const projects: Project[] = [
         decision:
           'All processing happens on the device, with storage in the browser (IndexedDB): no account, and no audio or video is uploaded.',
         result:
-          'First place at PIC 2026 (PoliByte Innovation Challenge), Neurosciences category, with the Los JackersMainsters team at ESPOCH.',
+          'First place in Neurosciences at PIC 2026 (PoliByte Innovation Challenge), a competition by PoliByte, a club within the Software degree at ESPOCH. Team Los JackersMainsters.',
         precision: 'Experimental, non-clinical prototype.',
       },
     },
