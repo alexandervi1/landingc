@@ -91,9 +91,9 @@ export const en: Dict = {
       },
       {
         title: 'Applied AI',
-        body: 'Models that solve one concrete task and respect the data. Yuyay measures gestures on the phone itself, without uploading video.',
-        proof: { label: 'See how it works', project: 'yuyay' },
-        stack: ['Python', 'RAG', 'Local LLMs', 'MediaPipe'],
+        body: 'Assistants that answer from your own documents. I built an academic one that searches your files with RAG and can run on local models.',
+        proof: { label: 'See the assistant', href: 'https://github.com/alexandervi1/ChatBot_IALatex' },
+        stack: ['Python', 'FastAPI', 'RAG', 'Ollama'],
       },
     ],
   },

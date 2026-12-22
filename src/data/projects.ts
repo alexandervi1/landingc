@@ -255,65 +255,6 @@ export const projects: Project[] = [
       },
     },
   },
-  {
-    id: 'unity',
-    year: '2024',
-    stack: ['C#', 'Unity', 'Blender'],
-    links: {},
-    placeholder: true,
-    image: {
-      es: {
-        src: '[REEMPLAZAR: ruta de la imagen del proyecto 3]',
-        alt: '[REEMPLAZAR: descripción de la imagen del proyecto 3]',
-      },
-      en: {
-        src: '[REPLACE: path to project 3 image]',
-        alt: '[REPLACE: description of project 3 image]',
-      },
-    },
-    published: false,
-    visibleOnHome: false,
-    preview: {
-      es: {
-        title: '[REEMPLAZAR: nombre del proyecto 3]',
-        problem: '[REEMPLAZAR: frase del problema que resuelve]',
-        stack: '[REEMPLAZAR: stack tecnológico]',
-        demo: '[REEMPLAZAR: enlace a la demo]',
-        repo: '[REEMPLAZAR: enlace al repositorio]',
-      },
-      en: {
-        title: '[REPLACE: project 3 name]',
-        problem: '[REPLACE: one sentence describing the problem]',
-        stack: '[REPLACE: technology stack]',
-        demo: '[REPLACE: demo link]',
-        repo: '[REPLACE: repository link]',
-      },
-    },
-    content: {
-      es: {
-        title: 'Juego interactivo para parques de energía hidroeléctrica',
-        summary: 'Experiencia interactiva sobre energía renovable para clientes del sector hidroeléctrico.',
-        context:
-          'Clientes del sector hidroeléctrico necesitaban una experiencia interactiva sobre energía renovable para sus parques.',
-        role: 'Proyecto en equipo con otro ingeniero. Construí los escenarios de la hidroeléctrica y de una instalación de paneles solares, y programé en C# la lógica y las acciones que los hacen funcionar. Parte del modelado 3D se hizo en Blender.',
-        decision: PENDING,
-        result: 'Experiencia interactiva entregada a los clientes del proyecto.',
-        precision: PENDING,
-        note: 'Trabajo para cliente. Nombre y detalles omitidos por confidencialidad.',
-      },
-      en: {
-        title: 'Interactive game for hydroelectric energy parks',
-        summary: 'Interactive experience about renewable energy for clients in the hydroelectric sector.',
-        context:
-          'Clients in the hydroelectric sector needed an interactive experience about renewable energy for their parks.',
-        role: 'Team project with another engineer. I built the hydroelectric and solar panel scenarios and programmed their logic and interactions in C#. Part of the 3D modelling was done in Blender.',
-        decision: PENDING,
-        result: 'Interactive experience delivered to the project clients.',
-        precision: PENDING,
-        note: 'Client work. Name and details omitted for confidentiality.',
-      },
-    },
-  },
 ];
 
 const filled = (value: string | undefined): boolean =>
